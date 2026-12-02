@@ -315,6 +315,40 @@ a{color:var(--accent)}
 .kv:last-child{border-bottom:none}
 .kv span{color:var(--text2)} .kv b{font-weight:600;font-variant-numeric:tabular-nums}
 
+/* ---------- backup ---------- */
+.backup-hero{display:flex;align-items:center;gap:18px;padding:22px}
+.backup-hero .bicon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:none;
+  background:var(--accent-soft);color:var(--accent)}
+.bstate{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent)}
+.bstate.off{background:var(--glass-soft);color:var(--text3)}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;background:var(--ring-track);border:1px solid var(--line);
+  cursor:pointer;transition:background .25s,border-color .25s;flex:none;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--text3);
+  transition:transform .3s var(--ease),background .25s}
+.switch.on{background:linear-gradient(90deg,var(--accent),var(--accent-2));border-color:transparent}
+.switch.on::after{transform:translateX(22px);background:#fff}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.switch:disabled{opacity:.4;cursor:not-allowed}
+.cat-list{display:flex;flex-direction:column;gap:2px}
+.cat-row{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:14px;transition:background .2s,opacity .2s}
+.cat-row:hover{background:var(--glass-soft)}
+.cat-row.off{opacity:.42;pointer-events:none}
+.cat-row .ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:var(--glass-soft);border:1px solid var(--line);color:var(--accent)}
+.cat-row .cm{flex:1;min-width:0}
+.cat-row .ct{font-size:.92rem;font-weight:600}
+.cat-row .cd{font-size:.78rem;color:var(--text2);margin-top:2px}
+.seg.full{display:flex;width:100%}
+.seg.full button{flex:1}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.opt-row:first-of-type{border-top:none;padding-top:4px}
+.opt-row .ot{font-size:.9rem;font-weight:600}
+.opt-row .od{font-size:.78rem;color:var(--text2);margin-top:2px}
+.timeinput{background:var(--glass-soft);border:1px solid var(--line);border-radius:10px;color:var(--text);
+  padding:8px 10px;font-family:var(--font);font-size:.9rem;outline:none}
+.timeinput:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
 /* ---------- bottom nav ---------- */
 .bottomnav{display:none}
 
@@ -374,6 +408,10 @@ a{color:var(--accent)}
   .files-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
   .acc-grid{grid-template-columns:1fr}
   .view-head h2{font-size:1.28rem}
+  .card-head{flex-wrap:wrap}
+  .card-head .btn{flex:none}
+  .backup-hero{padding:18px;gap:14px}
+  .cat-row{padding:12px 8px;gap:11px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
@@ -419,6 +457,7 @@ a{color:var(--accent)}
       <button class="nav-item active" data-view="painel"><span data-icon="grid"></span> Painel</button>
       <button class="nav-item" data-view="contas"><span data-icon="users"></span> Contas</button>
       <button class="nav-item" data-view="enviar"><span data-icon="upload"></span> Enviar</button>
+      <button class="nav-item" data-view="backup"><span data-icon="shield"></span> Backup</button>
       <button class="nav-item" data-view="arquivos"><span data-icon="folder"></span> Arquivos</button>
       <button class="nav-item" data-view="config"><span data-icon="settings"></span> Ajustes</button>
     </nav>
@@ -485,7 +524,10 @@ a{color:var(--accent)}
               <h2>Contas conectadas</h2>
               <div class="desc">Cada conta guarda até 14 GB para não virar problema.</div>
             </div>
-            <button class="btn btn-ghost btn-sm" data-open-connect><span data-icon="plus"></span> Conectar</button>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost btn-sm" data-goto="contas">Ver contas</button>
+              <button class="btn btn-ghost btn-sm" data-open-connect><span data-icon="plus"></span> Conectar</button>
+            </div>
           </div>
           <div class="acc-rows" id="accountsMini"></div>
         </section>
@@ -509,6 +551,90 @@ a{color:var(--accent)}
           <button class="btn btn-primary" data-open-connect><span data-icon="plus"></span> Conectar conta Google</button>
         </div>
         <div class="acc-grid" id="accountsGrid"></div>
+      </section>
+
+      <!-- BACKUP -->
+      <section class="view" id="view-backup" hidden>
+        <div class="view-head">
+          <div>
+            <h2>Backup automático</h2>
+            <p>O Pavima guarda suas coisas no cofre sozinho, sem você precisar lembrar.</p>
+          </div>
+        </div>
+
+        <section class="card glass">
+          <div class="backup-hero">
+            <span class="bicon" data-icon="shield" data-size="26"></span>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <h2 style="font-size:1.1rem">Backup automático</h2>
+                <span class="bstate off" id="backupState">Desligado</span>
+              </div>
+              <div class="desc" id="backupSub" style="margin-top:4px">Ligue para o cofre se atualizar sozinho.</div>
+            </div>
+            <button class="switch" id="backupMaster" role="switch" aria-checked="false" aria-label="Ligar backup automático"></button>
+          </div>
+        </section>
+
+        <section class="card glass">
+          <div class="card-head"><div><h2>O que guardar</h2><div class="desc">Escolha as pastas que entram no backup.</div></div></div>
+          <div class="cat-list" id="catList">
+            <div class="cat-row" data-cat="fotos">
+              <span class="ci" data-icon="image"></span>
+              <div class="cm"><div class="ct">Fotos</div><div class="cd">Câmera · 1.240 itens · 6,2 GB</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-cat-toggle="fotos" aria-label="Incluir fotos"></button>
+            </div>
+            <div class="cat-row" data-cat="videos">
+              <span class="ci" data-icon="video"></span>
+              <div class="cm"><div class="ct">Vídeos</div><div class="cd">Galeria · 87 itens · 12,4 GB</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-cat-toggle="videos" aria-label="Incluir vídeos"></button>
+            </div>
+            <div class="cat-row" data-cat="music">
+              <span class="ci" data-icon="music"></span>
+              <div class="cm"><div class="ct">Música</div><div class="cd">Áudio · 340 itens · 1,8 GB</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-cat-toggle="music" aria-label="Incluir músicas"></button>
+            </div>
+            <div class="cat-row" data-cat="docs">
+              <span class="ci" data-icon="filetext"></span>
+              <div class="cm"><div class="ct">Documentos</div><div class="cd">Arquivos · 512 itens · 620 MB</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-cat-toggle="docs" aria-label="Incluir documentos"></button>
+            </div>
+            <div class="cat-row" data-cat="downloads">
+              <span class="ci" data-icon="archive"></span>
+              <div class="cm"><div class="ct">Downloads</div><div class="cd">Pasta de downloads · 64 itens · 2,1 GB</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-cat-toggle="downloads" aria-label="Incluir downloads"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card glass">
+          <div class="card-head"><div><h2>Quando fazer</h2><div class="desc">Horário e condições do backup.</div></div></div>
+          <div class="seg full" id="freqSeg" role="group" aria-label="Frequência do backup">
+            <button data-freq="diario">Diário</button>
+            <button data-freq="semanal">Semanal</button>
+            <button data-freq="mensal">Mensal</button>
+          </div>
+          <div class="opt-row">
+            <div><div class="ot">Horário</div><div class="od">O melhor momento do seu dia.</div></div>
+            <input type="time" class="timeinput" id="backupTime" value="03:00" aria-label="Horário do backup" />
+          </div>
+          <div class="opt-row">
+            <div><div class="ot">Só no Wi-Fi</div><div class="od">Não gasta seus dados móveis.</div></div>
+            <button class="switch on" role="switch" aria-checked="true" data-opt="wifi" aria-label="Só no Wi-Fi"></button>
+          </div>
+          <div class="opt-row">
+            <div><div class="ot">Só carregando</div><div class="od">Evita gastar bateria à toa.</div></div>
+            <button class="switch on" role="switch" aria-checked="true" data-opt="charging" aria-label="Só carregando"></button>
+          </div>
+        </section>
+
+        <section class="card glass">
+          <div class="card-head">
+            <div><h2>Backup agora</h2><div class="desc" id="backupLast">Nenhum backup feito ainda.</div></div>
+            <button class="btn btn-primary btn-sm" id="runBackup"><span data-icon="upload"></span> Fazer backup agora</button>
+          </div>
+          <div class="desc">Na demo o envio é simulado — nenhuma conta Google é alterada de verdade.</div>
+        </section>
       </section>
 
       <!-- ENVIAR -->
@@ -591,8 +717,8 @@ a{color:var(--accent)}
 
   <nav class="bottomnav" aria-label="Navegação inferior">
     <button class="bn-item active" data-view="painel"><span data-icon="grid"></span>Painel</button>
-    <button class="bn-item" data-view="contas"><span data-icon="users"></span>Contas</button>
     <button class="bn-item" data-view="enviar"><span data-icon="upload"></span>Enviar</button>
+    <button class="bn-item" data-view="backup"><span data-icon="shield"></span>Backup</button>
     <button class="bn-item" data-view="arquivos"><span data-icon="folder"></span>Arquivos</button>
     <button class="bn-item" data-view="config"><span data-icon="settings"></span>Ajustes</button>
   </nav>
@@ -849,6 +975,7 @@ function toast(msg, type){
 const VIEW_META = {
   painel:  ['Painel','Visão geral do seu cofre'],
   contas:  ['Contas','As contas Google do seu cofre'],
+  backup:  ['Backup','Seu cofre se atualiza sozinho'],
   enviar:  ['Enviar','Mande qualquer arquivo pro Drive'],
   arquivos:['Arquivos','Sua biblioteca unificada'],
   config:  ['Ajustes','Preferências e informações'],
@@ -933,6 +1060,88 @@ function finishUpload(item){
   setTimeout(()=>{ queue = queue.filter(q=>q!==item); renderQueue(); }, 2200);
 }
 
+/* ===================== backup ===================== */
+const CAT_FILES = {
+  fotos:     ['IMG_2043.jpg','IMG_2044.jpg','Aniversário_2026.jpg','Pôr do sol.jpg'],
+  videos:    ['VID_1032.mp4','Praia 1080p.mp4','Receita.mov'],
+  music:     ['Faixa 01.mp3','Ao vivo no carro.m4a'],
+  docs:      ['Contrato.pdf','Currículo.docx','Notas.txt'],
+  downloads: ['Instalador.zip','Manual do aparelho.pdf','Planilha.xlsx']
+};
+const CAT_LABEL = { fotos:'fotos', videos:'vídeos', music:'músicas', docs:'documentos', downloads:'downloads' };
+let backup = {
+  on:false,
+  cats:{ fotos:true, videos:true, music:true, docs:true, downloads:true },
+  freq:'diario', time:'03:00', wifi:true, charging:true, last:null
+};
+
+function saveBackup(){ try{ localStorage.setItem('pavima_backup', JSON.stringify(backup)); }catch(e){} }
+function loadBackup(){
+  try{
+    const s = JSON.parse(localStorage.getItem('pavima_backup') || 'null');
+    if(s && typeof s === 'object'){
+      backup = Object.assign({}, backup, s);
+      backup.cats = Object.assign({fotos:true,videos:true,music:true,docs:true,downloads:true}, s.cats||{});
+    }
+  }catch(e){}
+}
+function freqLabel(){
+  return backup.freq==='semanal' ? 'toda semana' : (backup.freq==='mensal' ? 'todo mês' : 'todos os dias');
+}
+function backupSummary(){
+  const chosen = Object.keys(CAT_FILES).filter(k=>backup.cats[k]).map(k=>CAT_LABEL[k]);
+  if(!chosen.length) return 'Escolha pelo menos uma pasta.';
+  return 'Guarda ' + chosen.join(', ') + ' ' + freqLabel() + ' às ' + backup.time + '.';
+}
+function renderBackup(){
+  const master = document.getElementById('backupMaster');
+  if(master){
+    master.classList.toggle('on', !!backup.on);
+    master.setAttribute('aria-checked', backup.on ? 'true' : 'false');
+  }
+  const st = document.getElementById('backupState');
+  if(st){ st.textContent = backup.on ? 'Ligado' : 'Desligado'; st.classList.toggle('off', !backup.on); }
+  const sub = document.getElementById('backupSub');
+  if(sub) sub.textContent = backup.on ? backupSummary() : 'Ligue para o cofre se atualizar sozinho.';
+
+  document.querySelectorAll('[data-cat-toggle]').forEach(b=>{
+    const k = b.dataset.catToggle;
+    b.classList.toggle('on', !!backup.cats[k]);
+    b.setAttribute('aria-checked', backup.cats[k] ? 'true' : 'false');
+    const row = b.closest('.cat-row');
+    if(row) row.classList.toggle('off', !backup.on);
+  });
+  document.querySelectorAll('#freqSeg [data-freq]').forEach(b=> b.classList.toggle('on', b.dataset.freq===backup.freq));
+  const t = document.getElementById('backupTime');
+  if(t) t.value = backup.time;
+  document.querySelectorAll('[data-opt]').forEach(b=>{
+    const k = b.dataset.opt;
+    b.classList.toggle('on', !!backup[k]);
+    b.setAttribute('aria-checked', backup[k] ? 'true' : 'false');
+  });
+  const last = document.getElementById('backupLast');
+  if(last) last.textContent = backup.last ? 'Último backup: ' + backup.last : 'Nenhum backup feito ainda.';
+}
+function runBackupNow(){
+  const chosen = Object.keys(CAT_FILES).filter(k=>backup.cats[k]);
+  if(!chosen.length){ toast('Escolha pelo menos uma pasta para o backup.', 'warn'); return; }
+  let count = 0;
+  chosen.forEach(k=>{
+    CAT_FILES[k].forEach(name=>{
+      const item = { id:uid(), name, sizeMB: Math.round((2 + Math.random()*85)*10)/10, progress:0, status:'uploading', accEmail:'' };
+      queue.push(item);
+      simulateUpload(item);
+      count++;
+    });
+  });
+  backup.last = new Date().toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+  saveBackup();
+  renderBackup();
+  renderQueue();
+  toast('Backup iniciado: ' + count + (count>1 ? ' arquivos na fila.' : ' arquivo na fila.'), 'ok');
+  setTimeout(()=> showView('enviar'), 350);
+}
+
 /* ===================== actions ===================== */
 function openConnect(){ document.getElementById('connectModal').hidden = false; }
 function closeConnect(){ document.getElementById('connectModal').hidden = true; }
@@ -1005,6 +1214,8 @@ function init(){
   hydrateIcons();
   initTheme();
   initLogin();
+  loadBackup();
+  renderBackup();
   renderAll();
 
   document.querySelectorAll('[data-view]').forEach(b=>{
@@ -1021,6 +1232,41 @@ function init(){
   document.querySelectorAll('[data-set-theme]').forEach(b=>{
     b.addEventListener('click', ()=> applyTheme(b.dataset.setTheme));
   });
+
+  // backup wiring
+  const bm = document.getElementById('backupMaster');
+  if(bm) bm.addEventListener('click', ()=>{
+    backup.on = !backup.on;
+    saveBackup();
+    renderBackup();
+    toast(backup.on ? 'Backup automático ligado.' : 'Backup automático desligado.', backup.on ? 'ok' : '');
+  });
+  document.querySelectorAll('[data-cat-toggle]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const k = b.dataset.catToggle;
+      const next = !backup.cats[k];
+      const wouldHave = Object.assign({}, backup.cats, {[k]:next});
+      if(!Object.values(wouldHave).some(Boolean)){ toast('Mantenha pelo menos uma pasta no backup.', 'warn'); return; }
+      backup.cats[k] = next;
+      saveBackup();
+      renderBackup();
+    });
+  });
+  document.querySelectorAll('#freqSeg [data-freq]').forEach(b=>{
+    b.addEventListener('click', ()=>{ backup.freq = b.dataset.freq; saveBackup(); renderBackup(); });
+  });
+  const bt = document.getElementById('backupTime');
+  if(bt) bt.addEventListener('change', ()=>{ backup.time = bt.value || '03:00'; saveBackup(); renderBackup(); });
+  document.querySelectorAll('[data-opt]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const k = b.dataset.opt;
+      backup[k] = !backup[k];
+      saveBackup();
+      renderBackup();
+    });
+  });
+  const runBtn = document.getElementById('runBackup');
+  if(runBtn) runBtn.addEventListener('click', runBackupNow);
 
   document.querySelectorAll('[data-open-connect]').forEach(b=> b.addEventListener('click', openConnect));
   document.querySelectorAll('[data-close-connect]').forEach(b=> b.addEventListener('click', closeConnect));
