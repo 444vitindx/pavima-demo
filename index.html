@@ -366,6 +366,36 @@ a{color:var(--accent)}
 .modal .m-actions .btn{flex:1}
 .modal .note{font-size:.78rem;color:var(--text3);margin-top:14px;text-align:center}
 
+/* ---------- permissions ---------- */
+.perm-modal{max-width:450px}
+.perm-list{display:flex;flex-direction:column;gap:10px;margin:18px 0 4px}
+.perm-row{display:flex;align-items:center;gap:13px;padding:13px;border-radius:15px;
+  background:var(--glass-soft);border:1px solid var(--line)}
+.perm-row .pico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:var(--accent-soft);color:var(--accent)}
+.perm-row .pm{flex:1;min-width:0}
+.perm-row .pt{font-size:.9rem;font-weight:600}
+.perm-row .pd{font-size:.76rem;color:var(--text2);margin-top:2px;line-height:1.45}
+.perm-row .pbtn{flex:none}
+.perm-row .pbtn.granted{color:var(--ok);border-color:transparent;background:transparent;cursor:default}
+.perm-row .pbtn.granted .ic{color:var(--ok)}
+.perm-warn{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.perm-warn .wico{color:var(--warn);flex:none}
+.perm-warn .wm{flex:1;min-width:0}
+.perm-warn .wt{font-size:.92rem;font-weight:600}
+.perm-warn .wd{font-size:.8rem;color:var(--text2);margin-top:2px}
+.perm-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.perm-line:last-child{border-bottom:none}
+.perm-line .pl-left{display:flex;align-items:center;gap:11px;min-width:0}
+.perm-line .pl-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:var(--glass-soft);color:var(--accent)}
+.perm-line .pl-t{font-size:.86rem;font-weight:600}
+.perm-line .pl-d{font-size:.74rem;color:var(--text2)}
+.perm-badge{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:var(--glass-soft);color:var(--text3);flex:none}
+.perm-badge.ok{background:rgba(18,138,94,.14);color:var(--ok)}
+[data-theme="dark"] .perm-badge.ok{background:rgba(74,222,155,.14);color:var(--ok)}
+
 /* ---------- toasts ---------- */
 #toasts{position:fixed;z-index:100;left:50%;bottom:26px;transform:translateX(-50%);
   display:flex;flex-direction:column;gap:10px;align-items:center;width:max-content;max-width:92vw;pointer-events:none}
@@ -576,6 +606,15 @@ a{color:var(--accent)}
           </div>
         </section>
 
+        <section class="card glass perm-warn" id="backupWarn" hidden>
+          <span class="wico" data-icon="battery" data-size="24"></span>
+          <div class="wm">
+            <div class="wt">Permissões pendentes</div>
+            <div class="wd" id="backupWarnText">Sem isso o backup automático pode ser pausado pelo Android.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-open-perms>Permitir</button>
+        </section>
+
         <section class="card glass">
           <div class="card-head"><div><h2>O que guardar</h2><div class="desc">Escolha as pastas que entram no backup.</div></div></div>
           <div class="cat-list" id="catList">
@@ -706,6 +745,27 @@ a{color:var(--accent)}
           </div>
           <div class="cfg-card glass">
             <span data-icon="shield" data-size="24"></span>
+            <h3>Permissões</h3>
+            <p>O que o Pavima precisa para enviar arquivos e fazer backup sozinho.</p>
+            <div class="perm-line">
+              <div class="pl-left"><span class="pl-ico" data-icon="image" data-size="18"></span>
+                <div><div class="pl-t">Fotos e vídeos</div><div class="pl-d">Ler as mídias do aparelho</div></div></div>
+              <span class="perm-badge" data-perm-badge="media">Pendente</span>
+            </div>
+            <div class="perm-line">
+              <div class="pl-left"><span class="pl-ico" data-icon="bell" data-size="18"></span>
+                <div><div class="pl-t">Notificações</div><div class="pl-d">Avisar sobre o backup</div></div></div>
+              <span class="perm-badge" data-perm-badge="notif">Pendente</span>
+            </div>
+            <div class="perm-line">
+              <div class="pl-left"><span class="pl-ico" data-icon="battery" data-size="18"></span>
+                <div><div class="pl-t">Segundo plano</div><div class="pl-d">Continuar com a tela apagada</div></div></div>
+              <span class="perm-badge" data-perm-badge="battery">Pendente</span>
+            </div>
+            <div class="row"><button class="btn btn-ghost btn-sm" data-open-perms>Revisar permissões</button></div>
+          </div>
+          <div class="cfg-card glass">
+            <span data-icon="shield" data-size="24"></span>
             <h3>Modo demonstração</h3>
             <p>Os dados desta tela são fictícios. Nenhuma conta Google está conectada ainda — isso entra na próxima fase.</p>
             <div class="row"><button class="btn btn-ghost btn-sm" id="logoutBtn"><span data-icon="logout"></span> Sair</button></div>
@@ -745,6 +805,39 @@ a{color:var(--accent)}
   </div>
 </div>
 
+<!-- ============ MODAL PERMISSÕES ============ -->
+<div class="overlay" id="permModal" hidden>
+  <div class="modal glass perm-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="m-top">
+      <h3 id="pmTitle">Permissões do Pavima</h3>
+      <button class="iconbtn" data-close-perms aria-label="Fechar"><span data-icon="x"></span></button>
+    </div>
+    <p>Para enviar arquivos e fazer backup sozinho, o Pavima pede três acessos. Você pode revisar depois em Ajustes.</p>
+    <div class="perm-list">
+      <div class="perm-row">
+        <span class="pico" data-icon="image" data-size="20"></span>
+        <div class="pm"><div class="pt">Fotos e vídeos</div><div class="pd">Ler as mídias que você escolher guardar no cofre.</div></div>
+        <button class="btn btn-primary btn-sm pbtn" data-allow="media">Permitir</button>
+      </div>
+      <div class="perm-row">
+        <span class="pico" data-icon="bell" data-size="20"></span>
+        <div class="pm"><div class="pt">Notificações</div><div class="pd">Avisar quando o backup terminar ou precisar de você.</div></div>
+        <button class="btn btn-primary btn-sm pbtn" data-allow="notif">Permitir</button>
+      </div>
+      <div class="perm-row">
+        <span class="pico" data-icon="battery" data-size="20"></span>
+        <div class="pm"><div class="pt">Rodar em segundo plano</div><div class="pd">Impedir que o Android pause o backup quando a tela apaga.</div></div>
+        <button class="btn btn-primary btn-sm pbtn" data-allow="battery">Permitir</button>
+      </div>
+    </div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" data-close-perms>Agora não</button>
+      <button class="btn btn-primary" id="permDone">Continuar</button>
+    </div>
+    <p class="note">Prévia da tela — na demo nada é pedido de verdade.</p>
+  </div>
+</div>
+
 <div id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 <script>
@@ -773,7 +866,10 @@ const P = {
   music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   archive:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M10 12v-1"/><path d="M10 18v-2"/><path d="M10 14v-1"/>',
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>',
-  filetext:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>'
+  filetext:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+  battery:'<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 11v2"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
 };
 function icon(name, size=20){
   const body = P[name] || P.file;
@@ -1142,6 +1238,61 @@ function runBackupNow(){
   setTimeout(()=> showView('enviar'), 350);
 }
 
+/* ===================== permissions ===================== */
+let perms = { media:false, notif:false, battery:false };
+function savePerms(){ try{ localStorage.setItem('pavima_perms', JSON.stringify(perms)); }catch(e){} }
+function loadPerms(){
+  try{
+    const s = JSON.parse(localStorage.getItem('pavima_perms') || 'null');
+    if(s && typeof s === 'object') perms = Object.assign({media:false,notif:false,battery:false}, s);
+  }catch(e){}
+}
+function renderPerms(){
+  document.querySelectorAll('[data-allow]').forEach(b=>{
+    const k = b.dataset.allow, ok = !!perms[k];
+    b.className = 'btn btn-sm pbtn ' + (ok ? 'granted' : 'btn-primary');
+    b.innerHTML = ok ? icon('check',16) + ' Concedido' : 'Permitir';
+    b.disabled = ok;
+  });
+  document.querySelectorAll('[data-perm-badge]').forEach(el=>{
+    const ok = !!perms[el.dataset.permBadge];
+    el.textContent = ok ? 'Ativo' : 'Pendente';
+    el.classList.toggle('ok', ok);
+  });
+  const warn = document.getElementById('backupWarn');
+  if(warn){
+    const missing = [];
+    if(!perms.media) missing.push('acesso às fotos e vídeos');
+    if(!perms.battery) missing.push('rodar em segundo plano');
+    if(!perms.notif) missing.push('notificações');
+    warn.hidden = missing.length === 0;
+    const t = document.getElementById('backupWarnText');
+    if(t) t.textContent = missing.length
+      ? 'Falta liberar: ' + missing.join(', ') + '. Sem isso o backup pode não rodar sozinho.'
+      : '';
+  }
+}
+function openPerms(){ const m = document.getElementById('permModal'); if(m) m.hidden = false; renderPerms(); }
+function closePerms(){ const m = document.getElementById('permModal'); if(m) m.hidden = true; }
+function grantPerm(k){
+  if(perms[k]) return;
+  perms[k] = true;
+  savePerms();
+  renderPerms();
+  const msg = k==='media' ? 'Acesso às fotos e vídeos liberado.'
+    : k==='notif' ? 'Notificações liberadas.'
+    : 'Segundo plano liberado — o Android não vai pausar o backup.';
+  toast(msg, 'ok');
+}
+function maybePromptPerms(){
+  let seen = false;
+  try{ seen = sessionStorage.getItem('pavima_perm_prompt') === '1'; }catch(e){}
+  if(!seen && !perms.media){
+    setTimeout(openPerms, 450);
+    try{ sessionStorage.setItem('pavima_perm_prompt','1'); }catch(e){}
+  }
+}
+
 /* ===================== actions ===================== */
 function openConnect(){ document.getElementById('connectModal').hidden = false; }
 function closeConnect(){ document.getElementById('connectModal').hidden = true; }
@@ -1184,7 +1335,9 @@ function enterApp(){
   document.getElementById('app').hidden = false;
   try{ sessionStorage.setItem('pavima_auth','1'); }catch(e){}
   renderAll();
+  renderPerms();
   showView('painel');
+  maybePromptPerms();
 }
 function initLogin(){
   const form = document.getElementById('loginForm');
@@ -1212,10 +1365,12 @@ function initLogin(){
 /* ===================== wire up ===================== */
 function init(){
   hydrateIcons();
-  initTheme();
-  initLogin();
   loadBackup();
+  loadPerms();
+  initTheme();
   renderBackup();
+  renderPerms();
+  initLogin();
   renderAll();
 
   document.querySelectorAll('[data-view]').forEach(b=>{
@@ -1270,12 +1425,22 @@ function init(){
 
   document.querySelectorAll('[data-open-connect]').forEach(b=> b.addEventListener('click', openConnect));
   document.querySelectorAll('[data-close-connect]').forEach(b=> b.addEventListener('click', closeConnect));
+  document.querySelectorAll('[data-open-perms]').forEach(b=> b.addEventListener('click', openPerms));
+  document.querySelectorAll('[data-close-perms]').forEach(b=> b.addEventListener('click', closePerms));
+  document.querySelectorAll('[data-allow]').forEach(b=> b.addEventListener('click', ()=> grantPerm(b.dataset.allow)));
+  const permDone = document.getElementById('permDone');
+  if(permDone) permDone.addEventListener('click', ()=>{
+    if(!perms.media){ toast('Permita o acesso às fotos e vídeos para continuar.', 'warn'); return; }
+    closePerms();
+  });
+  const permModal = document.getElementById('permModal');
+  if(permModal) permModal.addEventListener('click', e=>{ if(e.target===permModal) closePerms(); });
   const addBtn = document.getElementById('addSample');
   if(addBtn) addBtn.addEventListener('click', addSample);
   const modal = document.getElementById('connectModal');
   if(modal) modal.addEventListener('click', e=>{ if(e.target===modal) closeConnect(); });
 
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeConnect(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeConnect(); closePerms(); } });
 
   // contas grid actions (event delegation)
   const ag = document.getElementById('accountsGrid');
