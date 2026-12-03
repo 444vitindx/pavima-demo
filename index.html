@@ -296,6 +296,25 @@ a{color:var(--accent)}
 .fcard .facc .acc-dot{width:8px;height:8px;box-shadow:none}
 .fcard .facts{display:flex;gap:8px;margin-top:2px}
 .fcard .facts .btn{flex:1}
+.badge.split{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.fparts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;background:none;border:none;padding:0;
+  cursor:pointer;text-align:left;font-family:inherit}
+.fparts span{font-size:.68rem;padding:3px 8px;border-radius:999px;background:var(--glass-soft);
+  border:1px solid var(--line);color:var(--text2);display:inline-flex;align-items:center;gap:5px}
+.fparts .acc-dot{width:7px;height:7px;box-shadow:none}
+.parts-list{display:flex;flex-direction:column;gap:8px;margin:16px 0 4px}
+.part-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;
+  background:var(--glass-soft);border:1px solid var(--line)}
+.part-item .pdot{width:10px;height:10px;border-radius:50%;flex:none}
+.part-item .pinfo{flex:1;min-width:0}
+.part-item .pname{font-size:.86rem;font-weight:600}
+.part-item .pmeta{font-size:.72rem;color:var(--text2);margin-top:2px;font-family:ui-monospace,monospace}
+.part-item .psize{font-size:.86rem;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.join-bar{height:10px;border-radius:99px;background:var(--ring-track);overflow:hidden;margin-top:16px}
+.join-bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border-radius:99px;transition:width .2s linear}
+.sim-row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.sim-row .desc{font-size:.78rem;color:var(--text3)}
 .empty{text-align:center;padding:46px 20px;color:var(--text2)}
 .empty .ic{margin:0 auto 14px;color:var(--text3);opacity:.7}
 .empty h3{font-size:1.05rem;color:var(--text)}
@@ -348,6 +367,142 @@ a{color:var(--accent)}
 .timeinput{background:var(--glass-soft);border:1px solid var(--line);border-radius:10px;color:var(--text);
   padding:8px 10px;font-family:var(--font);font-size:.9rem;outline:none}
 .timeinput:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* ---------- library filters / albums ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filter-chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;
+  background:var(--glass-soft);border:1px solid var(--line);color:var(--text2);font-size:.82rem;font-weight:600;
+  transition:.2s;white-space:nowrap}
+.filter-chip:hover{border-color:var(--glass-border);color:var(--text)}
+.filter-chip.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.filter-chip .cnt{font-size:.72rem;opacity:.8}
+.fcard .ftagrow{display:flex;flex-wrap:wrap;gap:5px}
+.ftag{font-size:.66rem;padding:3px 8px;border-radius:999px;background:var(--glass-soft);border:1px solid var(--line);color:var(--text3)}
+.fstar{margin-left:auto;background:none;border:none;color:var(--text3);padding:2px;line-height:1;transition:transform .2s,color .2s;flex:none}
+.fstar:hover{transform:scale(1.15)}
+.fstar.on{color:var(--warn)}
+.fstar.on .ic{fill:var(--warn)}
+
+/* ---------- memories ---------- */
+.memories{padding:20px;position:relative;overflow:hidden}
+.memories::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 140% at 0% 0%, var(--accent-soft), transparent 55%)}
+.mem-head{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.mem-head h2{font-size:1.05rem}
+.mem-head .badge{margin-left:auto}
+.mem-strip{display:flex;gap:12px;margin-top:16px;overflow-x:auto;padding-bottom:4px;position:relative;z-index:1}
+.mem-card{flex:none;width:118px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:var(--glass-soft);cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s}
+.mem-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.mem-thumb{height:78px;display:grid;place-items:center;color:#fff}
+.mem-thumb .ic{opacity:.92}
+.mem-cap{padding:7px 9px}
+.mem-cap .n{font-size:.74rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem-cap .w{font-size:.68rem;color:var(--text3);margin-top:1px}
+
+/* ---------- health / saude ---------- */
+.health-hero{display:flex;align-items:center;gap:22px;padding:24px;position:relative;overflow:hidden}
+.health-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 120% at 100% 0%, var(--accent-soft), transparent 55%)}
+.health-score{position:relative;flex:none;width:120px;height:120px;display:grid;place-items:center}
+.hs-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.hs-center strong{font-family:var(--display);font-size:1.7rem;font-weight:600;line-height:1}
+.hs-center span{font-size:.66rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em}
+.health-text{position:relative;z-index:1;min-width:0}
+.health-text h2{font-size:1.2rem}
+.health-text p{color:var(--text2);font-size:.88rem;margin-top:6px;line-height:1.5}
+.health-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hm{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text2);
+  background:var(--glass-soft);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.hm b{color:var(--text);font-weight:600}
+.hm .ic{color:var(--accent)}
+.hm.warn .ic{color:var(--warn)} .hm.bad .ic{color:var(--danger)}
+
+.issue-list{display:flex;flex-direction:column;gap:8px}
+.issue{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:14px;background:var(--glass-soft);border:1px solid var(--line)}
+.issue .iico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:var(--accent-soft);color:var(--accent)}
+.issue.warn .iico{background:rgba(217,154,31,.14);color:var(--warn)}
+.issue.bad .iico{background:rgba(221,80,58,.14);color:var(--danger)}
+.issue .im{flex:1;min-width:0}
+.issue .it{font-size:.88rem;font-weight:600}
+.issue .id{font-size:.76rem;color:var(--text2);margin-top:2px;line-height:1.4}
+.issue .iact{display:flex;gap:8px;flex:none}
+.dupset{display:flex;flex-direction:column;gap:6px}
+.dup-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;background:var(--glass-soft);border:1px solid var(--line)}
+.dup-row .ficon{width:34px;height:34px;border-radius:9px}
+.dup-row .dn{font-size:.82rem;font-weight:500;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dup-row .dm{font-size:.72rem;color:var(--text3);flex:none}
+
+.audit-list{display:flex;flex-direction:column}
+.audit-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.audit-row:last-child{border-bottom:none}
+.audit-row .aico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:var(--glass-soft);color:var(--text2)}
+.audit-row .am{flex:1;min-width:0}
+.audit-row .at{font-size:.84rem;font-weight:500;line-height:1.4}
+.audit-row .ad{font-size:.72rem;color:var(--text3);margin-top:2px}
+
+/* ---------- emergency brake banner ---------- */
+.brake{display:flex;align-items:center;gap:14px;padding:15px 17px;border-radius:14px;
+  background:rgba(221,80,58,.1);border:1px solid rgba(221,80,58,.35)}
+.brake .bico{color:var(--danger);flex:none}
+.brake .bm{flex:1;min-width:0}
+.brake .bt{font-size:.9rem;font-weight:600;color:var(--danger)}
+.brake .bd{font-size:.78rem;color:var(--text2);margin-top:2px}
+
+/* ---------- parallel part bars ---------- */
+.part-bars{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+.pb-row{display:flex;align-items:center;gap:6px}
+.pb-row .pbl{font-size:.62rem;color:var(--text3);flex:none;width:30px;font-variant-numeric:tabular-nums}
+.pb-row .pbt{flex:1;height:5px;border-radius:99px;background:var(--ring-track);overflow:hidden}
+.pb-row .pbt>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s}
+
+/* ---------- settings extras ---------- */
+.inline-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.inline-row:first-of-type{border-top:none;padding-top:2px}
+.inline-row .ir-t{font-size:.88rem;font-weight:600}
+.inline-row .ir-d{font-size:.76rem;color:var(--text2);margin-top:2px;line-height:1.4}
+.cache-fig{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums}
+.prov-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.prov-opt{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;border:1px solid var(--line);
+  background:var(--glass-soft);font-size:.82rem;font-weight:600;color:var(--text2);transition:.2s}
+.prov-opt:hover{border-color:var(--glass-border);color:var(--text);transform:translateY(-2px)}
+.prov-opt.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.prov-dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* transfer / qr */
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0}
+.qr-fake{width:132px;height:132px;border-radius:16px;background:
+  repeating-linear-gradient(0deg,#0b1620 0 6px,#e9f2f7 6px 12px),
+  repeating-linear-gradient(90deg,#0b1620 0 6px,transparent 6px 12px);
+  background-blend-mode:multiply;border:6px solid #fff;box-shadow:var(--shadow-sm)}
+[data-theme="dark"] .qr-fake{background:
+  repeating-linear-gradient(0deg,#dfeaf1 0 6px,#0b1620 6px 12px),
+  repeating-linear-gradient(90deg,#dfeaf1 0 6px,transparent 6px 12px);border-color:#0b1620}
+.link-copy{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:11px;
+  background:var(--glass-soft);border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:.8rem;overflow:hidden}
+.link-copy span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
+
+/* widget preview */
+.widget-preview{width:190px;border-radius:20px;padding:16px;margin:10px auto 4px;
+  background:linear-gradient(150deg,var(--glass-strong),var(--glass-soft));border:1px solid var(--glass-border);
+  box-shadow:var(--shadow-sm),var(--rim)}
+.widget-preview .wtop{display:flex;align-items:center;gap:8px}
+.widget-preview .wmark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--accent-2),var(--accent))}
+.widget-preview .wname{font-family:var(--display);font-weight:700;font-size:.86rem}
+.widget-preview .wbig{font-family:var(--display);font-size:1.5rem;font-weight:600;margin-top:12px;line-height:1}
+.widget-preview .wsub{font-size:.72rem;color:var(--text2);margin-top:3px}
+.widget-preview .wbar{height:6px;border-radius:99px;background:var(--ring-track);overflow:hidden;margin-top:10px}
+.widget-preview .wbar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+/* badge variants */
+.badge.fav{background:rgba(217,154,31,.14);color:var(--warn);border-color:transparent}
+.badge.ok{background:rgba(18,138,94,.14);color:var(--ok);border-color:transparent}
+[data-theme="dark"] .badge.ok{background:rgba(74,222,155,.14)}
+.badge.warn{background:rgba(217,154,31,.14);color:var(--warn);border-color:transparent}
+.badge.bad{background:rgba(221,80,58,.14);color:var(--danger);border-color:transparent}
 
 /* ---------- bottom nav ---------- */
 .bottomnav{display:none}
@@ -442,6 +597,10 @@ a{color:var(--accent)}
   .card-head .btn{flex:none}
   .backup-hero{padding:18px;gap:14px}
   .cat-row{padding:12px 8px;gap:11px}
+  .health-hero{flex-direction:column;align-items:flex-start;gap:16px}
+  .mem-card{width:104px}
+  .issue{flex-wrap:wrap}
+  .issue .iact{width:100%;justify-content:flex-end}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
@@ -489,6 +648,7 @@ a{color:var(--accent)}
       <button class="nav-item" data-view="enviar"><span data-icon="upload"></span> Enviar</button>
       <button class="nav-item" data-view="backup"><span data-icon="shield"></span> Backup</button>
       <button class="nav-item" data-view="arquivos"><span data-icon="folder"></span> Arquivos</button>
+      <button class="nav-item" data-view="saude"><span data-icon="shield"></span> Saúde</button>
       <button class="nav-item" data-view="config"><span data-icon="settings"></span> Ajustes</button>
     </nav>
     <div class="sidebar-foot">
@@ -691,6 +851,18 @@ a{color:var(--accent)}
           <div class="formats">Vídeos grandes também · envio resumível · nunca passa de 14 GB por conta</div>
           <input id="fileInput" type="file" multiple hidden />
         </label>
+        <div class="sim-row">
+          <button class="btn btn-ghost btn-sm" id="simBig"><span data-icon="archive"></span> Simular arquivo de 17 GB</button>
+          <span class="desc">Teste da divisão entre contas (demo).</span>
+        </div>
+        <div class="brake" id="brakeBanner" hidden>
+          <span class="bico" data-icon="shield" data-size="24"></span>
+          <div class="bm">
+            <div class="bt">Freio de emergência ativado</div>
+            <div class="bd" id="brakeText">Os envios falharam 3 vezes seguidas. O Pavima pausou para não insistir.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="resumeUploads">Retomar</button>
+        </div>
         <section class="card glass" id="queueCard" hidden>
           <div class="card-head"><div><h2>Enviando</h2><div class="desc" id="queueDesc">0 arquivos na fila</div></div></div>
           <div class="queue" id="queue"></div>
@@ -700,15 +872,83 @@ a{color:var(--accent)}
       <!-- ARQUIVOS -->
       <section class="view" id="view-arquivos" hidden>
         <div class="view-head">
-          <div><h2>Biblioteca</h2><p>Tudo o que está no cofre, em um só lugar.</p></div>
+          <div><h2>Biblioteca</h2><p>Tudo o que está no cofre, em um só lugar. Organize com álbuns e favoritos.</p></div>
         </div>
+
+        <section class="card glass memories">
+          <div class="mem-head">
+            <span data-icon="clock" data-size="22" style="color:var(--accent)"></span>
+            <h2>Este dia</h2>
+            <span class="badge" id="memCount">4 lembranças</span>
+          </div>
+          <div class="mem-strip" id="memStrip"></div>
+        </section>
+
         <div class="toolbar">
           <label class="search">
             <span data-icon="search"></span>
-            <input id="fileSearch" type="search" placeholder="Buscar por nome…" aria-label="Buscar arquivos" />
+            <input id="fileSearch" type="search" placeholder="Buscar por nome ou tag…" aria-label="Buscar arquivos" />
           </label>
         </div>
+        <div class="filters" id="fileFilters"></div>
         <div class="files-grid" id="filesGrid"></div>
+      </section>
+
+      <!-- SAÚDE -->
+      <section class="view" id="view-saude" hidden>
+        <div class="view-head">
+          <div>
+            <h2>Saúde do cofre</h2>
+            <p>Integridade das partes, espaço, duplicatas e o que dá pra melhorar — tudo em um lugar.</p>
+          </div>
+        </div>
+
+        <section class="card glass health-hero">
+          <div class="health-score">
+            <svg class="ring" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+              <circle class="ring-fill" id="healthRing" cx="60" cy="60" r="54" style="stroke:var(--ok)"></circle>
+            </svg>
+            <div class="hs-center"><strong id="healthScore">100</strong><span>de 100</span></div>
+          </div>
+          <div class="health-text">
+            <h2 id="healthTitle">Tudo em ordem</h2>
+            <p id="healthSub">Seu cofre está saudável. Nenhum problema encontrado.</p>
+            <div class="health-metrics" id="healthMetrics"></div>
+          </div>
+        </section>
+
+        <section class="card glass">
+          <div class="card-head">
+            <div><h2>Verificação de integridade</h2><div class="desc">Confere o manifesto assinado e o hash de cada parte.</div></div>
+            <button class="btn btn-ghost btn-sm" id="verifyBtn"><span data-icon="shield"></span> Verificar agora</button>
+          </div>
+          <div class="issue-list" id="integrityList"></div>
+        </section>
+
+        <section class="card glass">
+          <div class="card-head">
+            <div><h2>Duplicatas</h2><div class="desc">Arquivos iguais que ocupam espaço à toa.</div></div>
+            <span class="badge" id="dupCount">0 grupos</span>
+          </div>
+          <div class="issue-list" id="dupList"></div>
+        </section>
+
+        <section class="card glass">
+          <div class="card-head">
+            <div><h2>Limpeza inteligente</h2><div class="desc">Sugestões seguras para liberar espaço.</div></div>
+            <button class="btn btn-ghost btn-sm" id="runCleanup"><span data-icon="trash"></span> Limpar sugeridos</button>
+          </div>
+          <div class="issue-list" id="cleanupList"></div>
+        </section>
+
+        <section class="card glass">
+          <div class="card-head">
+            <div><h2>Log de auditoria</h2><div class="desc">O que o Pavima fez, com data e hora.</div></div>
+            <button class="btn btn-ghost btn-sm" id="clearAudit">Limpar</button>
+          </div>
+          <div class="audit-list" id="auditList"></div>
+        </section>
       </section>
 
       <!-- CONFIG -->
@@ -720,7 +960,7 @@ a{color:var(--accent)}
           <div class="cfg-card glass">
             <span data-icon="drive" data-size="24"></span>
             <h3>Teto por conta</h3>
-            <p>Cada conta guarda no máximo 14 GB. Assim o Google não bloqueia nada e o cofre cresce sem sustos.</p>
+            <p>Cada conta guarda no máximo 14 GB. Arquivos maiores são divididos em partes de até 14 GB e continuam aparecendo como um arquivo só na biblioteca.</p>
             <div class="row"><span class="muted" style="font-size:.86rem">Limite atual</span><b>14 GB</b></div>
           </div>
           <div class="cfg-card glass">
@@ -765,6 +1005,97 @@ a{color:var(--accent)}
             <div class="row"><button class="btn btn-ghost btn-sm" data-open-perms>Revisar permissões</button></div>
           </div>
           <div class="cfg-card glass">
+            <span data-icon="upload" data-size="24"></span>
+            <h3>Como baixar</h3>
+            <p>Compressão, cache de miniaturas e buffer do streaming.</p>
+            <div class="inline-row">
+              <div><div class="ir-t">Comprimir fotos e vídeos</div><div class="ir-d">Economiza espaço no cofre e na hora de abrir.</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-set="compress" aria-label="Comprimir mídia"></button>
+            </div>
+            <div class="inline-row">
+              <div><div class="ir-t">Guardar miniaturas no aparelho</div><div class="ir-d">Abre a biblioteca mais rápido, sem baixar de novo.</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-set="thumbCache" aria-label="Cache de miniaturas"></button>
+            </div>
+            <div class="inline-row">
+              <div><div class="ir-t">Buffer do streaming</div><div class="ir-d">Quanto baixar antes de começar a tocar.</div></div>
+              <div class="seg" id="bufferSeg" role="group" aria-label="Buffer do streaming">
+                <button data-buffer="auto">Auto</button>
+                <button data-buffer="fino">Fino</button>
+                <button data-buffer="folgado">Folgado</button>
+              </div>
+            </div>
+            <div class="inline-row">
+              <div><div class="ir-t">Cache usado</div><div class="ir-d">Miniaturas guardadas no aparelho.</div></div>
+              <div style="display:flex;align-items:center;gap:10px"><span class="cache-fig" id="cacheFig">48 MB</span><button class="btn btn-ghost btn-sm" id="clearCache">Limpar</button></div>
+            </div>
+          </div>
+
+          <div class="cfg-card glass">
+            <span data-icon="clock" data-size="24"></span>
+            <h3>Freio de emergência</h3>
+            <p>Se os envios falharem muitas vezes seguidas (internet caindo, conta travada), o Pavima pausa sozinho em vez de insistir.</p>
+            <div class="inline-row">
+              <div><div class="ir-t">Pausar após 3 falhas</div><div class="ir-d" id="brakeState">Proteção ligada.</div></div>
+              <button class="switch on" role="switch" aria-checked="true" data-set="brake" aria-label="Freio de emergência"></button>
+            </div>
+          </div>
+
+          <div class="cfg-card glass">
+            <span data-icon="upload" data-size="24"></span>
+            <h3>Multipart paralelo</h3>
+            <p>Arquivos grandes sobem em várias partes ao mesmo tempo na mesma conta — mais rápido em conexão boa.</p>
+            <div class="inline-row">
+              <div><div class="ir-t">Partes simultâneas</div><div class="ir-d" id="parState">2 partes em paralelo.</div></div>
+              <div class="seg" id="parSeg" role="group" aria-label="Partes simultâneas">
+                <button data-par="1">1</button>
+                <button data-par="2">2</button>
+                <button data-par="3">3</button>
+                <button data-par="4">4</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-card glass">
+            <span data-icon="cloud" data-size="24"></span>
+            <h3>Outras nuvens no pool</h3>
+            <p>Além do Google Drive, dá pra somar Mega, OneDrive e Dropbox no mesmo cofre — tudo com o mesmo teto por conta.</p>
+            <div class="prov-row" id="provRow">
+              <button class="prov-opt on" data-prov="drive"><span class="prov-dot" style="background:#3DD6C0"></span> Google Drive</button>
+              <button class="prov-opt" data-prov="mega"><span class="prov-dot" style="background:#FF3B30"></span> Mega</button>
+              <button class="prov-opt" data-prov="onedrive"><span class="prov-dot" style="background:#4C8BF5"></span> OneDrive</button>
+              <button class="prov-opt" data-prov="dropbox"><span class="prov-dot" style="background:#0061FF"></span> Dropbox</button>
+            </div>
+            <div class="desc" style="font-size:.78rem;color:var(--text3)">Prévia — cada provedor entra na Fase 2.</div>
+          </div>
+
+          <div class="cfg-card glass">
+            <span data-icon="download" data-size="24"></span>
+            <h3>Importar do Google Photos</h3>
+            <p>Trazer tudo do Google Photos (Takeout) para o cofre, dividindo entre as contas automaticamente.</p>
+            <div class="row"><button class="btn btn-ghost btn-sm" id="importPhotos"><span data-icon="upload"></span> Importar Takeout</button></div>
+          </div>
+
+          <div class="cfg-card glass">
+            <span data-icon="drive" data-size="24"></span>
+            <h3>Transferir celular ↔ PC</h3>
+            <p>Mande arquivos direto para o computador na mesma Wi-Fi, sem passar pela internet.</p>
+            <div class="row"><button class="btn btn-ghost btn-sm" data-open-transfer><span data-icon="download"></span> Conectar PC</button></div>
+          </div>
+
+          <div class="cfg-card glass">
+            <span data-icon="grid" data-size="24"></span>
+            <h3>Widget da tela inicial</h3>
+            <p>Veja o espaço do cofre e o andamento do backup sem abrir o app.</p>
+            <div class="widget-preview" aria-hidden="true">
+              <div class="wtop"><span class="wmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 18V6h5a4 4 0 0 1 0 8H9" stroke="#052A25" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wname">Pavima</span></div>
+              <div class="wbig" id="widgetUsed">0 GB</div>
+              <div class="wsub" id="widgetSub">de 56 GB · 0 arquivos</div>
+              <div class="wbar"><i id="widgetBar" style="width:0%"></i></div>
+            </div>
+            <div class="row"><button class="btn btn-ghost btn-sm" id="addWidget"><span data-icon="plus"></span> Adicionar widget</button></div>
+          </div>
+
+          <div class="cfg-card glass">
             <span data-icon="shield" data-size="24"></span>
             <h3>Modo demonstração</h3>
             <p>Os dados desta tela são fictícios. Nenhuma conta Google está conectada ainda — isso entra na próxima fase.</p>
@@ -780,6 +1111,7 @@ a{color:var(--accent)}
     <button class="bn-item" data-view="enviar"><span data-icon="upload"></span>Enviar</button>
     <button class="bn-item" data-view="backup"><span data-icon="shield"></span>Backup</button>
     <button class="bn-item" data-view="arquivos"><span data-icon="folder"></span>Arquivos</button>
+    <button class="bn-item" data-view="saude"><span data-icon="shield"></span>Saúde</button>
     <button class="bn-item" data-view="config"><span data-icon="settings"></span>Ajustes</button>
   </nav>
 </div>
@@ -838,6 +1170,86 @@ a{color:var(--accent)}
   </div>
 </div>
 
+<!-- ============ MODAL PARTES ============ -->
+<div class="overlay" id="partsModal" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="partsTitle">
+    <div class="m-top">
+      <h3 id="partsTitle">Partes do arquivo</h3>
+      <button class="iconbtn" data-close-parts aria-label="Fechar"><span data-icon="x"></span></button>
+    </div>
+    <p id="partsSub">Este arquivo foi dividido entre contas.</p>
+    <div class="parts-list" id="partsList"></div>
+    <div class="manifest-note" id="manifestNote" style="margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--glass-soft);border:1px solid var(--line);font-size:.74rem;color:var(--text2);line-height:1.5">
+      <b style="color:var(--ok)">Manifesto assinado</b><br>
+      <span id="manifestSig" style="font-family:ui-monospace,monospace;word-break:break-all"></span>
+    </div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" data-close-parts>Fechar</button>
+      <button class="btn btn-primary" id="partsJoin"><span data-icon="download"></span> Baixar e juntar</button>
+    </div>
+    <p class="note">Apagar uma parte quebra o arquivo inteiro.</p>
+  </div>
+</div>
+
+<!-- ============ MODAL TRANSFERIR PC ============ -->
+<div class="overlay" id="transferModal" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="trTitle">
+    <div class="m-top">
+      <h3 id="trTitle">Transferir celular ↔ PC</h3>
+      <button class="iconbtn" data-close-transfer aria-label="Fechar"><span data-icon="x"></span></button>
+    </div>
+    <p>Abra este link no navegador do computador, na mesma Wi-Fi. O arquivo vai direto, sem internet e sem conta.</p>
+    <div class="qr-box"><div class="qr-fake" aria-hidden="true"></div></div>
+    <div class="link-copy"><span id="pcLink">http://pavima.local:8484</span><button class="btn btn-ghost btn-sm" id="copyLink"><span data-icon="plus"></span> Copiar</button></div>
+    <div class="m-list">
+      <div><span data-icon="lock"></span><span>Pareamento por código de 6 dígitos — só quem está na sua Wi-Fi entra.</span></div>
+      <div><span data-icon="shield"></span><span>Some da rede quando você fecha a transferência.</span></div>
+    </div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" data-close-transfer>Fechar</button>
+      <button class="btn btn-primary" id="pairPc"><span data-icon="check"></span> Iniciar transferência</button>
+    </div>
+    <p class="note">Demo — o pareamento real entra na versão do app.</p>
+  </div>
+</div>
+
+<!-- ============ MODAL IMPORTAR TAKE-OUT ============ -->
+<div class="overlay" id="importModal" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="imTitle">
+    <div class="m-top">
+      <h3 id="imTitle">Importar do Google Photos</h3>
+      <button class="iconbtn" data-close-import aria-label="Fechar"><span data-icon="x"></span></button>
+    </div>
+    <p>Você exporta o Takeout do Google Photos, escolhe a pasta aqui, e o Pavima divide os arquivos entre as contas sozinho.</p>
+    <div class="m-list">
+      <div><span data-icon="upload"></span><span>Selecione a pasta do Takeout — ou a demo usa um lote de exemplo.</span></div>
+      <div><span data-icon="folder"></span><span>Respeita o teto de 14 GB por conta e separa arquivos grandes.</span></div>
+      <div><span data-icon="shield"></span><span>Nada é enviado sem você confirmar.</span></div>
+    </div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" data-close-import>Fechar</button>
+      <button class="btn btn-primary" id="doImport"><span data-icon="upload"></span> Importar lote de exemplo</button>
+    </div>
+    <p class="note">Demo — nenhuma conta Google é alterada.</p>
+  </div>
+</div>
+
+<!-- ============ MODAL JUNTAR ============ -->
+<div class="overlay" id="joinModal" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="m-top">
+      <h3 id="joinTitle">Juntando partes</h3>
+      <button class="iconbtn" data-close-join aria-label="Fechar"><span data-icon="x"></span></button>
+    </div>
+    <p id="joinSub">Baixando parte 1 de 2…</p>
+    <div class="join-bar"><i id="joinBar"></i></div>
+    <div class="m-actions">
+      <button class="btn btn-ghost" data-close-join>Fechar</button>
+    </div>
+    <p class="note">Demo — o download real entra na versão do app.</p>
+  </div>
+</div>
+
 <div id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 <script>
@@ -886,28 +1298,78 @@ function hydrateIcons(root=document){
 const CAP = 14; // GB por conta
 const uid = () => Math.random().toString(36).slice(2,10);
 let accounts = [
-  { id:uid(), email:'yasu.principal@gmail.com', used:3.4 },
-  { id:uid(), email:'pavima.arquivo01@gmail.com', used:7.1 },
-  { id:uid(), email:'pavima.arquivo02@gmail.com', used:12.6 },
-  { id:uid(), email:'backup.fotos@gmail.com', used:1.2 },
+  { id:uid(), email:'yasu.principal@gmail.com', used:3.4, provider:'drive' },
+  { id:uid(), email:'pavima.arquivo01@gmail.com', used:7.1, provider:'drive' },
+  { id:uid(), email:'pavima.arquivo02@gmail.com', used:12.6, provider:'drive' },
+  { id:uid(), email:'backup.fotos@gmail.com', used:1.2, provider:'drive' },
 ];
 const now = Date.now();
 let files = [
-  { id:uid(), name:'Viagem - Praia 4K.mp4', sizeMB:1884, accountId:accounts[1].id, when:'Hoje' },
-  { id:uid(), name:'Aniversário_2026.jpg', sizeMB:8.4, accountId:accounts[0].id, when:'Hoje' },
-  { id:uid(), name:'Backup Projetos.zip', sizeMB:620, accountId:accounts[2].id, when:'Ontem' },
-  { id:uid(), name:'Contrato assinado.pdf', sizeMB:2.1, accountId:accounts[0].id, when:'Ontem' },
-  { id:uid(), name:'Playlist verão.mp3', sizeMB:96, accountId:accounts[3].id, when:'2 dias' },
-  { id:uid(), name:'Minecraft saves.zip', sizeMB:340, accountId:accounts[2].id, when:'3 dias' },
-  { id:uid(), name:'Logo Pavima.svg', sizeMB:0.12, accountId:accounts[0].id, when:'4 dias' },
-  { id:uid(), name:'Apresentação.pptx', sizeMB:14, accountId:accounts[1].id, when:'5 dias' },
+  { id:'f_praia', name:'Viagem - Praia 4K.mp4', sizeMB:1884, accountId:accounts[1].id, when:'Hoje', album:'Viagens', tags:['praia','4k'], fav:true },
+  { id:'f_aniv', name:'Aniversário_2026.jpg', sizeMB:8.4, accountId:accounts[0].id, when:'Hoje', album:'Família', tags:['festa'], fav:false },
+  { id:'f_aniv_dup', name:'Aniversário_2026 (1).jpg', sizeMB:8.4, accountId:accounts[0].id, when:'Hoje', album:'Família', tags:['festa'], fav:false },
+  { id:'f_proj', name:'Backup Projetos.zip', sizeMB:620, accountId:accounts[2].id, when:'Ontem', album:'Trabalho', tags:['zip'], fav:false },
+  { id:'f_proj_dup', name:'Backup Projetos (cópia).zip', sizeMB:620, accountId:accounts[3].id, when:'Ontem', album:'Trabalho', tags:['zip'], fav:false },
+  { id:'f_contrato', name:'Contrato assinado.pdf', sizeMB:2.1, accountId:accounts[0].id, when:'Ontem', album:'Trabalho', tags:['pdf','importante'], fav:true },
+  { id:'f_playlist', name:'Playlist verão.mp3', sizeMB:96, accountId:accounts[3].id, when:'2 dias', album:'Música', tags:['mp3'], fav:false },
+  { id:'f_mc', name:'Minecraft saves.zip', sizeMB:340, accountId:accounts[2].id, when:'3 dias', album:'Trabalho', tags:['zip'], fav:false },
+  { id:'f_logo', name:'Logo Pavima.svg', sizeMB:0.12, accountId:accounts[0].id, when:'4 dias', album:null, tags:['design'], fav:true },
+  { id:'f_apres', name:'Apresentação.pptx', sizeMB:14, accountId:accounts[1].id, when:'5 dias', album:'Trabalho', tags:['pptx'], fav:false },
+  { id:'f_filme', name:'Filme de família 4K.mp4', sizeMB:17*1024, accountId:accounts[1].id, when:'1 semana', album:'Família', tags:['4k','família'], fav:false,
+    parts:[
+      { accountId:accounts[1].id, sizeMB: Math.round(9.5*1024*10)/10, md5:fakeHash('f_filme|a1') },
+      { accountId:accounts[3].id, sizeMB: Math.round(7.5*1024*10)/10, md5:fakeHash('f_filme|a2'), corrupt:true }
+    ] },
+];
+// memórias "Este dia" (determinístico para a demo)
+const memories = [
+  { name:'Praia 2024.jpg', when:'Há 1 ano', color:'#3DD6C0', icon:'image' },
+  { name:'Churrasco em família.jpg', when:'Há 2 anos', color:'#F0B45A', icon:'image' },
+  { name:'Primeiro dia de aula.mp4', when:'Há 3 anos', color:'#6EA8F0', icon:'video' },
+  { name:'Viagem à serra.jpg', when:'Há 4 anos', color:'#B98CF0', icon:'image' }
 ];
 let queue = [];
 let currentView = 'painel';
 let searchTerm = '';
+let activeFilter = 'all'; // all | fav | <album>
+
+let settings = { compress:true, thumbCache:true, buffer:'auto', brake:true, par:2 };
+let cacheMB = 48;
+let brakeTripped = false;
+let audit = [];
+let auditSeed = true;
+let verifyDone = false;
 
 const ACC_COLORS = ['#3DD6C0','#6EA8F0','#B98CF0','#F0B45A','#F07A8C','#7FD1E8'];
 const color = i => ACC_COLORS[i % ACC_COLORS.length];
+
+/* ===================== audit + settings ===================== */
+function stamp(){
+  return new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+}
+function logAudit(type, text){
+  audit.unshift({ id:uid(), type, text, when:stamp() });
+  if(audit.length > 40) audit.length = 40;
+  renderAudit();
+}
+function seedAudit(){
+  if(!auditSeed) return;
+  auditSeed = false;
+  audit = [
+    { id:uid(), type:'shield', text:'Verificação semanal do cofre concluída', when:'Hoje 03:00' },
+    { id:uid(), type:'upload', text:'“Viagem - Praia 4K.mp4” enviado para pavima.arquivo01@gmail.com', when:'Hoje 02:58' },
+    { id:uid(), type:'folder', text:'“Filme de família 4K.mp4” dividido em 2 partes', when:'Ontem 21:12' },
+    { id:uid(), type:'plus', text:'Conta backup.fotos@gmail.com conectada', when:'Ontem 10:04' },
+    { id:uid(), type:'trash', text:'1 arquivo duplicado removido (8,4 MB)', when:'2 dias' }
+  ];
+}
+function saveSettings(){ try{ localStorage.setItem('pavima_settings', JSON.stringify(settings)); }catch(e){} }
+function loadSettings(){
+  try{
+    const s = JSON.parse(localStorage.getItem('pavima_settings') || 'null');
+    if(s && typeof s === 'object') settings = Object.assign({}, settings, s);
+  }catch(e){}
+}
 
 /* ===================== formatting ===================== */
 function fmtGB(v){ return (Math.round(v*10)/10).toLocaleString('pt-BR',{minimumFractionDigits: v<10?1:1, maximumFractionDigits:1}); }
@@ -946,6 +1408,13 @@ function renderStats(){
     ring.style.strokeDashoffset = C*(1-pct/100);
     ring.style.stroke = (pct>=95) ? 'var(--danger)' : (pct>=80 ? 'var(--warn)' : 'var(--accent)');
   }
+  // widget preview
+  const wUsed = document.getElementById('widgetUsed');
+  if(wUsed) wUsed.textContent = fmtGB(used)+' GB';
+  const wSub = document.getElementById('widgetSub');
+  if(wSub) wSub.textContent = 'de '+Math.round(cap)+' GB · '+files.length+' arquivos';
+  const wBar = document.getElementById('widgetBar');
+  if(wBar) wBar.style.width = Math.min(100,pct)+'%';
 }
 
 function accountRowHTML(a, i){
@@ -966,10 +1435,13 @@ function renderAccounts(){
       const pct = Math.min(100, a.used/CAP*100);
       const cls = pct>=95 ? 'danger' : (pct>=82 ? 'warn' : '');
       const label = pct>=95 ? 'Quase cheia' : (pct>=82 ? 'Perto do limite' : 'Saudável');
-      return '<div class="acc-card glass">'+
-        '<div class="top"><span class="g-badge">'+G_ICON+'</span>'+
+        const prov = a.provider || 'drive';
+        const provColor = prov==='mega'?'#FF3B30':prov==='onedrive'?'#4C8BF5':prov==='dropbox'?'#0061FF':'#3DD6C0';
+        const gIcon = prov==='drive' ? G_ICON : '<span class="prov-dot" style="background:'+provColor+';width:18px;height:18px"></span>';
+        return '<div class="acc-card glass">'+
+        '<div class="top"><span class="g-badge">'+gIcon+'</span>'+
         '<div style="min-width:0;flex:1"><div class="em">'+a.email+'</div>'+
-        '<div class="st"><span class="dot '+cls+'"></span>'+label+'</div></div></div>'+
+        '<div class="st"><span class="dot '+cls+'"></span>'+label+' · '+prov.toUpperCase()+'</div></div></div>'+
         '<div class="fig"><b>'+fmtGB(a.used)+' GB</b><span>de '+CAP+' GB</span></div>'+
         '<div class="bar"><i style="width:'+pct+'%;background:'+(pct>=95?'var(--danger)':pct>=82?'var(--warn)':color(i))+'"></i></div>'+
         '<div class="actions"><button class="btn btn-ghost btn-sm" data-manage="'+a.id+'"><span data-icon="drive"></span> Gerenciar</button>'+
@@ -995,37 +1467,109 @@ function renderRecent(){
   if(!el) return;
   const list = files.slice(0,5);
   el.innerHTML = list.map(f=>{
-    const a = accountById(f.accountId);
+    const parts = fileParts(f);
+    const a = accountById(parts[0].accountId);
+    const tag = parts.length > 1
+      ? '<span class="badge split">'+parts.length+' partes</span>'
+      : '<span class="badge">'+(a?a.email:'—')+'</span>';
     return '<div class="file-row">'+
       '<span class="ficon">'+icon(fileIconName(f.name),20)+'</span>'+
       '<div style="min-width:0"><div class="fname">'+f.name+'</div>'+
       '<div class="fmeta">'+fmtSize(f.sizeMB)+' · '+f.when+'</div></div>'+
-      '<div class="spacer"></div>'+
-      '<span class="badge">'+(a?a.email:'—')+'</span></div>';
+      '<div class="spacer"></div>'+ tag +'</div>';
   }).join('') || '<div class="empty"><p>Nenhum arquivo ainda.</p></div>';
 }
 
+function fileParts(f){
+  if(f.parts && f.parts.length) return f.parts;
+  return [{ accountId:f.accountId, sizeMB:f.sizeMB, md5:'' }];
+}
+function fileAccountLabel(f){
+  const parts = fileParts(f);
+  if(parts.length > 1) return parts.length + ' contas';
+  const a = accountById(parts[0].accountId);
+  return a ? a.email : '—';
+}
+function albums(){
+  const set = new Set();
+  files.forEach(f=>{ if(f.album) set.add(f.album); });
+  return Array.from(set);
+}
+function matchesFilter(f){
+  if(activeFilter==='all') return true;
+  if(activeFilter==='fav') return !!f.fav;
+  return f.album === activeFilter;
+}
+function matchesSearch(f){
+  const q = searchTerm.trim().toLowerCase();
+  if(!q) return true;
+  if(f.name.toLowerCase().includes(q)) return true;
+  if((f.tags||[]).some(t=>t.toLowerCase().includes(q))) return true;
+  return false;
+}
+
+function renderMemories(){
+  const strip = document.getElementById('memStrip');
+  if(!strip) return;
+  strip.innerHTML = memories.map(m=>
+    '<button class="mem-card" data-memory="'+encodeURIComponent(m.name)+'" aria-label="Lembrança: '+m.name+'">'+
+    '<div class="mem-thumb" style="background:linear-gradient(150deg,'+m.color+',rgba(0,0,0,.35))">'+icon(m.icon,26)+'</div>'+
+    '<div class="mem-cap"><div class="n">'+m.name+'</div><div class="w">'+m.when+'</div></div></button>'
+  ).join('');
+  const c = document.getElementById('memCount');
+  if(c) c.textContent = memories.length + ' lembranças';
+}
+
+function renderFilters(){
+  const el = document.getElementById('fileFilters');
+  if(!el) return;
+  const favCount = files.filter(f=>f.fav).length;
+  const items = ['<button class="filter-chip '+(activeFilter==='all'?'on':'')+'" data-filter="all">Todos <span class="cnt">'+files.length+'</span></button>',
+    '<button class="filter-chip '+(activeFilter==='fav'?'on':'')+'" data-filter="fav">' +
+      '<svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="'+(activeFilter==='fav'?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg> Favoritos <span class="cnt">'+favCount+'</span></button>'];
+  albums().forEach(a=>{
+    const n = files.filter(f=>f.album===a).length;
+    items.push('<button class="filter-chip '+(activeFilter===a?'on':'')+'" data-filter="'+a+'">'+a+' <span class="cnt">'+n+'</span></button>');
+  });
+  el.innerHTML = items.join('');
+}
+
 function renderFiles(){
+  renderFilters();
   const grid = document.getElementById('filesGrid');
   if(!grid) return;
-  const q = searchTerm.trim().toLowerCase();
-  const list = files.filter(f=>!q || f.name.toLowerCase().includes(q));
+  const list = files.filter(f=>matchesFilter(f) && matchesSearch(f));
   if(!list.length){
     grid.innerHTML = '<div class="empty" style="grid-column:1/-1">'+
       '<span data-icon="search" data-size="34"></span>'+
-      '<h3>'+(q?'Nada encontrado':'Biblioteca vazia')+'</h3>'+
-      '<p>'+(q?'Tente outro nome.':'Envie seu primeiro arquivo na aba Enviar.')+'</p></div>';
+      '<h3>'+(searchTerm?'Nada encontrado':'Nenhum arquivo aqui')+'</h3>'+
+      '<p>'+(searchTerm?'Tente outro nome ou tag.':'Este filtro está vazio.')+'</p></div>';
     hydrateIcons(grid);
     return;
   }
   grid.innerHTML = list.map(f=>{
-    const a = accountById(f.accountId);
+    const parts = fileParts(f);
+    const split = parts.length > 1;
+    const a = accountById(parts[0].accountId);
+    const chips = split
+      ? '<button class="fparts" data-parts="'+f.id+'" aria-label="Ver partes">'+
+        parts.slice(0,3).map(p=>'<span><span class="acc-dot" style="background:'+
+          color(accounts.findIndex(x=>x.id===p.accountId))+'"></span>'+fmtSize(p.sizeMB)+'</span>').join('')+
+        (parts.length>3?'<span>+'+(parts.length-3)+'</span>':'')+'</button>'
+      : '';
+    const tags = (f.tags||[]).slice(0,3).map(t=>'<span class="ftag">#'+t+'</span>').join('');
     return '<div class="fcard glass">'+
       '<div class="fhead"><span class="ficon">'+icon(fileIconName(f.name),22)+'</span>'+
-      '<span class="fmeta">'+fmtSize(f.sizeMB)+'</span></div>'+
+      '<span class="fmeta">'+fmtSize(f.sizeMB)+(split?' · '+parts.length+' partes':'')+'</span>'+
+      '<button class="fstar '+(f.fav?'on':'')+'" data-fav="'+f.id+'" aria-pressed="'+(!!f.fav)+'" aria-label="Favoritar">'+
+      '<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="'+(f.fav?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg></button></div>'+
       '<div class="fname">'+f.name+'</div>'+
-      '<div class="facc"><span class="acc-dot" style="background:'+color(accounts.indexOf(a))+'"></span>'+(a?a.email:'—')+'</div>'+
-      '<div class="facts"><button class="btn btn-ghost btn-sm" data-dl="'+f.id+'"><span data-icon="download"></span> Baixar</button>'+
+      '<div class="facc"><span class="acc-dot" style="background:'+color(accounts.indexOf(a))+'"></span>'+fileAccountLabel(f)+
+      (f.album?'<span class="ftag" style="margin-left:auto">'+f.album+'</span>':'')+'</div>'+
+      (tags?'<div class="ftagrow">'+tags+'</div>':'')+
+      chips +
+      '<div class="facts"><button class="btn btn-ghost btn-sm" data-'+(split?'join="'+f.id+'"':'dl="'+f.id+'"')+'>'+
+      '<span data-icon="download"></span> '+(split?'Baixar e juntar':'Baixar')+'</button>'+
       '<button class="btn btn-ghost btn-sm" data-del="'+f.id+'" aria-label="Apagar"><span data-icon="trash"></span></button></div>'+
       '</div>';
   }).join('');
@@ -1042,19 +1586,274 @@ function renderQueue(){
   el.innerHTML = queue.map(it=>{
     const done = it.status==='done';
     const err = it.status==='error';
+    const paused = it.status==='paused';
     const pctLabel = done ? '100%' : Math.round(it.progress)+'%';
-    const meta = err ? 'Sem espaço — conecte outra conta' : (done ? 'Concluído · ' + (it.accEmail||'') : fmtSize(it.sizeMB)+' · enviando…');
-    return '<div class="qitem '+(done?'done':'')+'">'+
+    const maxFree = Math.max.apply(null, accounts.map(a=>CAP-a.used).concat(0));
+    const willSplit = !done && !err && (it.sizeMB/1024) > maxFree;
+    const parts = willSplit ? Math.max(2, Math.ceil(it.sizeMB/1024/CAP)) : 1;
+    const meta = err ? 'Sem espaço — conecte outra conta'
+      : paused ? 'Pausado pelo freio de emergência'
+      : (done ? 'Concluído · ' + (it.accEmail||'')
+      : fmtSize(it.sizeMB) + (willSplit ? ' · '+parts+' partes em paralelo' : ' · enviando…'));
+    // barras: 1 barra normal, ou N barras paralelas quando dividido
+    let bars;
+    if(!done && !err && !paused && parts > 1){
+      bars = '<div class="part-bars">' + Array.from({length:parts}).map((_,i)=>{
+        const share = Math.min(100, Math.round(it.progress*(0.82+0.18*Math.random())));
+        return '<div class="pb-row"><span class="pbl">'+(i+1)+'/'+parts+'</span>'+
+          '<span class="pbt"><i style="width:'+share+'%"></i></span></div>';
+      }).join('') + '</div>';
+    } else {
+      bars = '<div class="qbar"><i style="width:'+Math.min(100,it.progress)+'%"></i></div>';
+    }
+    return '<div class="qitem '+(done?'done':'')+(err?' err':'')+'">'+
       '<span class="ficon">'+icon(done?'check':fileIconName(it.name),20)+'</span>'+
       '<div class="qi-main"><div class="qname">'+it.name+'</div>'+
-      '<div class="qmeta">'+meta+'</div>'+
-      '<div class="qbar"><i style="width:'+Math.min(100,it.progress)+'%"></i></div></div>'+
-      (done?'<span class="okmark">'+icon('check',20)+'</span>':'<span class="pct">'+pctLabel+'</span>')+
+      '<div class="qmeta">'+meta+'</div>'+ bars +'</div>'+
+      (done?'<span class="okmark">'+icon('check',20)+'</span>':(err||paused?'':'<span class="pct">'+pctLabel+'</span>'))+
       '</div>';
   }).join('');
 }
 
-function renderAll(){ renderStats(); renderAccounts(); renderRecent(); renderFiles(); renderQueue(); }
+function renderAll(){ renderStats(); renderAccounts(); renderRecent(); renderFiles(); renderQueue(); renderMemories(); renderHealth(); renderWidgetSettings(); }
+
+/* ===================== saúde do cofre ===================== */
+// manifesto assinado (hash determinístico do arquivo + partes)
+function manifestSig(f){
+  const parts = fileParts(f);
+  const seed = f.id + '|' + f.name + '|' + parts.map(p=>p.accountId+':'+p.sizeMB).join(';');
+  return 'ed25519:' + fakeHash(seed) + fakeHash(seed.split('').reverse().join(''));
+}
+function corruptedParts(){
+  const out = [];
+  files.forEach(f=>{
+    fileParts(f).forEach((p,i)=>{
+      if(p.corrupt) out.push({ file:f, part:p, idx:i, total:fileParts(f).length });
+    });
+  });
+  return out;
+}
+function duplicatesGroups(){
+  // agrupa por tamanho + "base" do nome (remove sufixos de cópia)
+  const norm = n => n.toLowerCase().replace(/\s*\(\d+\)/,'').replace(/\s*\(\s*c[oó]pia\s*\)/,'').replace(/\s*-\s*c[oó]pia/,'').replace(/\.(jpe?g|png|zip|pdf|mp4|mp3)$/,'');
+  const map = {};
+  files.forEach(f=>{ const k = norm(f.name)+'::'+Math.round(f.sizeMB); (map[k]=map[k]||[]).push(f); });
+  return Object.values(map).filter(g=>g.length>1);
+}
+function renderHealth(){
+  const corrupt = corruptedParts();
+  const dups = duplicatesGroups();
+  const usedGB = totalUsedGB();
+  const cap = accounts.length*CAP;
+  const pct = cap>0 ? usedGB/cap*100 : 0;
+  const nearFull = accounts.some(a=>a.used/CAP >= 0.95);
+
+  // score
+  let score = 100;
+  score -= corrupt.length * 12;
+  score -= dups.length * 4;
+  if(pct >= 95) score -= 12; else if(pct >= 85) score -= 6;
+  if(nearFull) score -= 4;
+  score = Math.max(0, Math.min(100, score));
+
+  const ring = document.getElementById('healthRing');
+  if(ring){
+    const C = 2*Math.PI*54;
+    ring.style.strokeDasharray = C;
+    ring.style.strokeDashoffset = C*(1-score/100);
+    ring.style.stroke = score>=80 ? 'var(--ok)' : (score>=55 ? 'var(--warn)' : 'var(--danger)');
+  }
+  const sc = document.getElementById('healthScore'); if(sc) sc.textContent = score;
+  const title = document.getElementById('healthTitle');
+  const sub = document.getElementById('healthSub');
+  if(title) title.textContent = score>=100 ? 'Tudo em ordem' : (score>=80 ? 'Quase tudo certo' : (score>=55 ? 'Dá pra melhorar' : 'Precisa de atenção'));
+  if(sub) sub.textContent = corrupt.length
+    ? 'Há '+corrupt.length+' parte(s) com problema. Use a verificação abaixo para isolar em quarentena.'
+    : (dups.length ? 'Encontramos '+dups.length+' grupo(s) de duplicatas ocupando espaço.' : 'Seu cofre está saudável. Nenhum problema encontrado.');
+
+  // metrics
+  const mex = document.getElementById('healthMetrics');
+  if(mex){
+    const items = [
+      '<span class="hm"><span data-icon="folder"></span> <b>'+files.length+'</b> arquivos</span>',
+      '<span class="hm"><span data-icon="drive"></span> <b>'+fmtGB(usedGB)+'</b> / '+Math.round(cap)+' GB</span>',
+      corrupt.length
+        ? '<span class="hm bad"><span data-icon="shield"></span> <b>'+corrupt.length+'</b> parte(s) corrompida(s)</span>'
+        : '<span class="hm"><span data-icon="shield"></span> integridade <b>OK</b></span>',
+      dups.length
+        ? '<span class="hm warn"><span data-icon="archive"></span> <b>'+dups.length+'</b> grupo(s) duplicado(s)</span>'
+        : '<span class="hm"><span data-icon="check"></span> sem duplicatas</span>'
+    ];
+    mex.innerHTML = items.join('');
+    hydrateIcons(mex);
+  }
+
+  renderIntegrity(corrupt);
+  renderDuplicates(dups);
+  renderCleanup(dups);
+}
+
+function renderIntegrity(corrupt){
+  const el = document.getElementById('integrityList');
+  if(!el) return;
+  const signed = files.filter(f=>fileParts(f).length>1).length;
+  let rows = '';
+  if(!corrupt.length){
+    rows = '<div class="issue"><span class="iico">'+icon('check',18)+'</span>'+
+      '<div class="im"><div class="it">'+(verifyDone?'Verificação concluída':'Nenhuma parte corrompida')+'</div>'+
+      '<div class="id">'+signed+' arquivo(s) dividido(s) com manifesto assinado conferido.</div></div>'+
+      '<div class="iact"></div></div>';
+  } else {
+    rows = corrupt.map(c=>{
+      const a = accountById(c.part.accountId);
+      return '<div class="issue bad"><span class="iico">'+icon('shield',18)+'</span>'+
+        '<div class="im"><div class="it">Parte '+(c.idx+1)+' de '+c.total+' corrompida</div>'+
+        '<div class="id">“'+c.file.name+'” · '+(a?a.email:'conta removida')+' · hash não confere com o manifesto</div></div>'+
+        '<div class="iact"><button class="btn btn-ghost btn-sm" data-quarantine="'+c.file.id+':'+c.idx+'">Quarentena</button></div></div>';
+    }).join('');
+  }
+  el.innerHTML = rows;
+  hydrateIcons(el);
+}
+
+function renderDuplicates(dups){
+  const el = document.getElementById('dupList');
+  const cnt = document.getElementById('dupCount');
+  if(cnt) cnt.textContent = dups.length + ' grupo' + (dups.length===1?'':'s');
+  if(!el) return;
+  if(!dups.length){
+    el.innerHTML = '<div class="issue"><span class="iico">'+icon('check',18)+'</span>'+
+      '<div class="im"><div class="it">Sem duplicatas</div><div class="id">Nenhum arquivo repetido ocupando espaço.</div></div></div>';
+    hydrateIcons(el); return;
+  }
+  el.innerHTML = dups.map(g=>{
+    const extra = g.slice(1); // mantém o primeiro, sugere remover os demais
+    const wastedMB = extra.reduce((s,f)=>s+f.sizeMB,0);
+    const rows = g.map((f,i)=>{
+      const a = accountById(fileParts(f)[0].accountId);
+      return '<div class="dup-row"><span class="ficon">'+icon(fileIconName(f.name),16)+'</span>'+
+        '<span class="dn">'+f.name+'</span>'+
+        '<span class="dm">'+(a?a.email.split('@')[0]:'—')+'</span>'+
+        (i>0?'<button class="btn btn-ghost btn-sm" data-del="'+f.id+'" style="height:30px;padding:0 9px">Apagar</button>':'<span class="badge ok">manter</span>')+
+        '</div>';
+    }).join('');
+    return '<div class="issue" style="flex-direction:column;align-items:stretch">'+
+      '<div style="display:flex;align-items:center;gap:10px;width:100%">'+
+      '<span class="iico">'+icon('archive',18)+'</span>'+
+      '<div class="im"><div class="it">'+g.length+' cópias iguais</div>'+
+      '<div class="id">Economia ao limpar: '+fmtSize(wastedMB)+'</div></div></div>'+
+      '<div class="dupset" style="margin-top:10px">'+rows+'</div></div>';
+  }).join('');
+  hydrateIcons(el);
+}
+
+function cleanupSuggestions(dups){
+  const out = [];
+  dups.forEach(g=>{
+    g.slice(1).forEach(f=> out.push({ file:f, reason:'Duplicata de “'+g[0].name+'”' }));
+  });
+  // arquivos grandes e antigos (>1 GB), exceto os divididos em partes
+  files.forEach(f=>{
+    if(f.sizeMB > 1024 && !(f.parts && f.parts.length>1) && (f.when==='5 dias'||f.when==='1 semana'||f.when==='4 dias')){
+      if(!out.some(o=>o.file.id===f.id)) out.push({ file:f, reason:'Grande e antigo — pouco acessado' });
+    }
+  });
+  return out;
+}
+function renderCleanup(dups){
+  const el = document.getElementById('cleanupList');
+  if(!el) return;
+  const sug = cleanupSuggestions(dups);
+  if(!sug.length){
+    el.innerHTML = '<div class="issue"><span class="iico">'+icon('check',18)+'</span>'+
+      '<div class="im"><div class="it">Nada para limpar</div><div class="id">Nenhuma sugestão segura no momento.</div></div></div>';
+    hydrateIcons(el); return;
+  }
+  const totalMB = sug.reduce((s,o)=>s+o.file.sizeMB,0);
+  el.innerHTML = '<div class="issue"><span class="iico">'+icon('trash',18)+'</span>'+
+    '<div class="im"><div class="it">'+sug.length+' sugestão(ões) segura(s)</div>'+
+    '<div class="id">Libera até '+fmtSize(totalMB)+' apagando cópias e arquivos antigos.</div></div></div>'+
+    sug.map(o=>'<div class="dup-row"><span class="ficon">'+icon(fileIconName(o.file.name),16)+'</span>'+
+      '<span class="dn">'+o.file.name+'</span><span class="dm">'+fmtSize(o.file.sizeMB)+'</span></div>').join('');
+  hydrateIcons(el);
+}
+function runCleanup(){
+  const sug = cleanupSuggestions(duplicatesGroups());
+  if(!sug.length){ toast('Nada para limpar agora.', ''); return; }
+  let freed = 0;
+  sug.forEach(o=>{
+    fileParts(o.file).forEach(p=>{
+      const a = accountById(p.accountId);
+      if(a) a.used = Math.max(0, Math.round((a.used - p.sizeMB/1024)*100)/100);
+    });
+    freed += o.file.sizeMB;
+  });
+  const ids = new Set(sug.map(o=>o.file.id));
+  files = files.filter(f=>!ids.has(f.id));
+  renderAll();
+  logAudit('trash', 'Limpeza inteligente liberou '+fmtSize(freed)+' ('+sug.length+' arquivos)');
+  toast('Limpeza concluída: '+fmtSize(freed)+' liberados.', 'ok');
+}
+
+function quarantine(fileId, idx){
+  const f = files.find(x=>x.id===fileId);
+  if(!f) return;
+  const parts = fileParts(f);
+  const p = parts[idx];
+  if(!p) return;
+  // retira a parte corrompida do arquivo lógico e devolve o espaço
+  const a = accountById(p.accountId);
+  if(a) a.used = Math.max(0, Math.round((a.used - p.sizeMB/1024)*100)/100);
+  p._quarantined = true;
+  delete p.corrupt;
+  if(f.parts) f.parts = f.parts.filter(x=>!x._quarantined);
+  if(!f.parts || !f.parts.length){ f.parts = [{ accountId:parts[0].accountId, sizeMB:0, md5:'' }]; }
+  verifyDone = true;
+  logAudit('shield', 'Parte '+(idx+1)+' de “'+f.name+'” isolada em quarentena');
+  toast('Parte isolada em quarentena. O resto do arquivo está a salvo.', 'ok');
+  renderAll();
+}
+
+/* ===================== auditoria ===================== */
+function auditIcon(type){
+  if(type==='upload') return 'upload';
+  if(type==='trash') return 'trash';
+  if(type==='plus') return 'plus';
+  if(type==='folder') return 'folder';
+  if(type==='shield') return 'shield';
+  if(type==='check') return 'check';
+  if(type==='download') return 'download';
+  return 'clock';
+}
+function renderAudit(){
+  const el = document.getElementById('auditList');
+  if(!el) return;
+  if(!audit.length){
+    el.innerHTML = '<div class="issue"><span class="iico">'+icon('clock',18)+'</span>'+
+      '<div class="im"><div class="it">Sem eventos</div><div class="id">As ações do Pavima vão aparecer aqui.</div></div></div>';
+    hydrateIcons(el); return;
+  }
+  el.innerHTML = audit.map(a=>
+    '<div class="audit-row"><span class="aico">'+icon(auditIcon(a.type),15)+'</span>'+
+    '<div class="am"><div class="at">'+a.text+'</div><div class="ad">'+a.when+'</div></div></div>'
+  ).join('');
+  hydrateIcons(el);
+}
+
+/* ===================== widget ===================== */
+function renderWidgetSettings(){
+  // widget preview já é atualizado por renderStats
+  const seg = document.getElementById('bufferSeg');
+  if(seg) seg.querySelectorAll('[data-buffer]').forEach(b=> b.classList.toggle('on', b.dataset.buffer===settings.buffer));
+  const par = document.getElementById('parSeg');
+  if(par) par.querySelectorAll('[data-par]').forEach(b=> b.classList.toggle('on', +b.dataset.par===settings.par));
+  const parState = document.getElementById('parState');
+  if(parState) parState.textContent = settings.par === 1 ? '1 parte por vez (mais seguro).' : settings.par+' partes em paralelo.';
+  const brakeState = document.getElementById('brakeState');
+  if(brakeState) brakeState.textContent = settings.brake ? 'Proteção ligada.' : 'Proteção desligada.';
+  const cacheFig = document.getElementById('cacheFig');
+  if(cacheFig) cacheFig.textContent = fmtSize(cacheMB > 0 ? cacheMB : 0);
+}
 
 /* ===================== toast ===================== */
 function toast(msg, type){
@@ -1074,6 +1873,7 @@ const VIEW_META = {
   backup:  ['Backup','Seu cofre se atualiza sozinho'],
   enviar:  ['Enviar','Mande qualquer arquivo pro Drive'],
   arquivos:['Arquivos','Sua biblioteca unificada'],
+  saude:   ['Saúde','Integridade, duplicatas e auditoria'],
   config:  ['Ajustes','Preferências e informações'],
 };
 function showView(name){
@@ -1108,15 +1908,24 @@ function bytesToMB(b){ return b/1048576; }
 function enqueueFiles(fileList){
   const arr = Array.from(fileList || []);
   if(!arr.length) return;
+  let ref = 0, dup = 0;
   arr.forEach(f=>{
+    if(files.some(x=>x.name.toLowerCase()===f.name.toLowerCase())){
+      dup++;
+      toast('“'+f.name+'” já existe no cofre — pulando.', 'warn');
+      return;
+    }
     const item = { id:uid(), name:f.name, sizeMB: bytesToMB(f.size), progress:0, status:'uploading', accEmail:'' };
     queue.push(item);
     simulateUpload(item);
+    ref++;
   });
   renderQueue();
-  showView('enviar');
+  if(ref) showView('enviar');
+  if(dup && !ref) return;
 }
 function simulateUpload(item){
+  if(brakeTripped && settings.brake){ item.status = 'paused'; renderQueue(); return; }
   const tick = setInterval(()=>{
     if(!queue.includes(item)){ clearInterval(tick); return; }
     item.progress = Math.min(100, item.progress + (Math.random()*16 + 7));
@@ -1129,31 +1938,85 @@ function simulateUpload(item){
     }
   }, 240);
 }
-function pickAccount(sizeGB){
-  let best = null, bestFree = -1;
-  accounts.forEach(a=>{
-    const free = CAP - a.used;
-    if(free >= sizeGB && free > bestFree){ best = a; bestFree = free; }
-  });
-  return best;
+/* divide o arquivo em partes de até 14 GB, usando o espaço livre de cada conta */
+function planParts(sizeGB){
+  const order = accounts.slice().sort((a,b)=>(CAP-b.used)-(CAP-a.used));
+  let left = sizeGB;
+  const out = [];
+  for(const a of order){
+    if(left <= 0.001) break;
+    const free = Math.max(0, CAP - a.used);
+    const take = Math.min(free, CAP, left);
+    if(take > 0.001){ out.push({ accountId:a.id, sizeGB:take }); left -= take; }
+  }
+  return left > 0.001 ? null : out;
+}
+function fakeHash(seed){
+  let h = 0x811c9dc5;
+  for(let i=0;i<seed.length;i++){ h ^= seed.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const hex = (h>>>0).toString(16).padStart(8,'0');
+  return (hex+hex+hex+hex).slice(0,32);
 }
 function finishUpload(item){
-  const sizeGB = item.sizeMB/1024;
-  const acc = pickAccount(sizeGB);
-  if(!acc){
+  // compressão opcional (30): simula reduzir fotos/vídeos em ~40%
+  const ext = (item.name.split('.').pop()||'').toLowerCase();
+  const isMedia = ['jpg','jpeg','png','heic','mp4','mov','mkv'].includes(ext);
+  let effMB = item.sizeMB;
+  if(settings.compress && isMedia && !item._compressed){
+    effMB = Math.round(item.sizeMB * 0.6 * 10)/10;
+    item._compressed = true;
+  }
+  const sizeGB = effMB/1024;
+  const plan = planParts(sizeGB);
+  if(!plan){
     item.status = 'error';
     renderQueue();
-    toast('Sem espaço! Conecte mais uma conta.', 'err');
+    logAudit('shield', 'Envio de “'+item.name+'” falhou: sem espaço');
+    toast('Espaço insuficiente: conecte mais uma conta.', 'err');
+    if(settings.brake){
+      brakeTripped = true;
+      renderQueue();
+      const banner = document.getElementById('brakeBanner');
+      if(banner) banner.hidden = false;
+      toast('Freio de emergência: envios pausados por falhas seguidas.', 'warn');
+      logAudit('shield', 'Freio de emergência ativado após falhas de envio');
+    }
     setTimeout(()=>{ queue = queue.filter(q=>q!==item); renderQueue(); }, 3200);
     return;
   }
-  acc.used = Math.min(CAP, acc.used + sizeGB);
+  const entry = {
+    id:uid(), name:item.name, sizeMB:effMB, when:'Agora',
+    accountId: plan[0].accountId,
+    album:null, tags:[], fav:false,
+    parts: plan.map(p=>({
+      accountId:p.accountId,
+      sizeMB: Math.round(p.sizeGB*1024*10)/10,
+      md5: fakeHash(item.name+'|'+p.accountId)
+    }))
+  };
+  entry.parts.forEach(p=>{
+    const a = accountById(p.accountId);
+    if(a) a.used = Math.min(CAP, Math.round((a.used + p.sizeMB/1024)*100)/100);
+  });
   item.status = 'done';
-  item.accEmail = acc.email;
-  files.unshift({ id:uid(), name:item.name, sizeMB:item.sizeMB, accountId:acc.id, when:'Agora' });
-  renderStats(); renderAccounts(); renderRecent(); renderFiles(); renderQueue();
-  toast('“'+item.name+'” enviado para '+acc.email, 'ok');
-  setTimeout(()=>{ queue = queue.filter(q=>q!==item); renderQueue(); }, 2200);
+  item.accEmail = plan.length > 1 ? plan.length+' partes' : ((accountById(plan[0].accountId)||{}).email || '');
+  files.unshift(entry);
+  renderStats(); renderAccounts(); renderRecent(); renderFiles(); renderQueue(); renderMemories(); renderHealth();
+  const saved = (item.sizeMB - effMB) > 0.5 ? ' (comprimido, −'+fmtSize(item.sizeMB-effMB)+')' : '';
+  toast(plan.length > 1
+    ? '“'+item.name+'” dividido em '+plan.length+' partes.'
+    : '“'+item.name+'” enviado para '+item.accEmail+saved, 'ok');
+  logAudit('upload', '“'+item.name+'” enviado' + (plan.length>1?' em '+plan.length+' partes':'') + (saved?' (comprimido)':''));
+  setTimeout(()=>{ queue = queue.filter(q=>q!==item); renderQueue(); }, 2600);
+}
+function resumeUploads(){
+  brakeTripped = false;
+  const banner = document.getElementById('brakeBanner');
+  if(banner) banner.hidden = true;
+  queue = queue.filter(q=>q.status!=='paused');
+  toast('Envios retomados.', 'ok');
+  logAudit('check', 'Freio de emergência liberado — envios retomados');
+  renderQueue();
 }
 
 /* ===================== backup ===================== */
@@ -1296,6 +2159,21 @@ function maybePromptPerms(){
 /* ===================== actions ===================== */
 function openConnect(){ document.getElementById('connectModal').hidden = false; }
 function closeConnect(){ document.getElementById('connectModal').hidden = true; }
+function openTransfer(){ document.getElementById('transferModal').hidden = false; }
+function closeTransfer(){ document.getElementById('transferModal').hidden = true; }
+function openImport(){ document.getElementById('importModal').hidden = false; }
+function closeImport(){ document.getElementById('importModal').hidden = true; }
+function addCloudAccount(provider){
+  const LABEL = { drive:'Google Drive', mega:'Mega', onedrive:'OneDrive', dropbox:'Dropbox' };
+  if(provider==='drive'){ toast('Google Drive já está no cofre.', ''); return; }
+  const email = 'pavima.'+provider+'@'+provider+'.com';
+  if(accounts.some(a=>a.email===email)){ toast(LABEL[provider]+' já está no pool.', ''); return; }
+  accounts.push({ id:uid(), email, used:0, provider });
+  renderAll();
+  logAudit('plus', 'Conta '+LABEL[provider]+' adicionada ao pool');
+  toast(LABEL[provider]+' somado ao cofre (demo).', 'ok');
+  document.querySelectorAll('[data-prov]').forEach(b=>b.classList.toggle('on', b.dataset.prov===provider));
+}
 function addSample(){
   const n = accounts.length + 1;
   accounts.push({ id:uid(), email:'pavima.conta0'+n+'@gmail.com', used: Math.round(Math.random()*40)/10 });
@@ -1306,8 +2184,8 @@ function addSample(){
 function removeAccount(id){
   const a = accountById(id);
   if(!a) return;
-  if(files.some(f=>f.accountId===id)){
-    toast('Mova ou apague os arquivos dessa conta antes de remover.', 'warn');
+  if(files.some(f=>fileParts(f).some(p=>p.accountId===id))){
+    toast('Essa conta guarda partes de arquivos. Apague esses arquivos antes.', 'warn');
     return;
   }
   accounts = accounts.filter(x=>x.id!==id);
@@ -1317,16 +2195,94 @@ function removeAccount(id){
 function deleteFile(id){
   const f = files.find(x=>x.id===id);
   if(!f) return;
-  const a = accountById(f.accountId);
-  if(a) a.used = Math.max(0, a.used - f.sizeMB/1024);
+  fileParts(f).forEach(p=>{
+    const a = accountById(p.accountId);
+    if(a) a.used = Math.max(0, Math.round((a.used - p.sizeMB/1024)*100)/100);
+  });
   files = files.filter(x=>x.id!==id);
   renderAll();
+  logAudit('trash', '“'+f.name+'” apagado do cofre');
   toast('Arquivo apagado do cofre.', 'ok');
+}
+function toggleFav(id){
+  const f = files.find(x=>x.id===id);
+  if(!f) return;
+  f.fav = !f.fav;
+  renderFiles(); renderRecent();
+  toast(f.fav ? '“'+f.name+'” favorito.' : 'Removido dos favoritos.', '');
+}
+function openMemory(name){
+  const f = files.find(x=>x.name.toLowerCase().indexOf(name.toLowerCase().split(' ')[0])>=0);
+  if(f){ showView('arquivos'); searchTerm = f.name.split(' ')[0]; const s=document.getElementById('fileSearch'); if(s) s.value=searchTerm; renderFiles(); }
+  else { toast('Lembrança de '+name+' — arquivo antigo (demo).', ''); }
 }
 function downloadFile(id){
   const f = files.find(x=>x.id===id);
   if(!f) return;
+  if(fileParts(f).length > 1){ openJoin(f); return; }
   toast('Baixando “'+f.name+'” (demo)…', 'ok');
+}
+
+/* ===================== partes ===================== */
+let partsFileId = null;
+let joinTimer = null;
+function openParts(id){
+  const f = files.find(x=>x.id===id);
+  if(!f) return;
+  const parts = fileParts(f);
+  partsFileId = id;
+  document.getElementById('partsTitle').textContent = f.name;
+  document.getElementById('partsSub').textContent =
+    fmtSize(f.sizeMB)+' no total · '+parts.length+(parts.length>1?' partes':' parte')+' · '+fileAccountLabel(f);
+  document.getElementById('partsList').innerHTML = parts.map((p,i)=>{
+    const a = accountById(p.accountId);
+    const idx = accounts.findIndex(x=>x.id===p.accountId);
+    const bad = p.corrupt ? ' <span class="badge bad">corrompida</span>' : '';
+    return '<div class="part-item">'+
+      '<span class="pdot" style="background:'+(idx>=0?color(idx):'var(--text3)')+'"></span>'+
+      '<div class="pinfo"><div class="pname">Parte '+(i+1)+' de '+parts.length+bad+'</div>'+
+      '<div class="pmeta">'+(a?a.email:'conta removida')+(p.md5?' · md5 '+p.md5.slice(0,10)+'…':'')+'</div></div>'+
+      '<span class="psize">'+fmtSize(p.sizeMB)+'</span></div>';
+  }).join('');
+  const sig = document.getElementById('manifestSig');
+  if(sig) sig.textContent = manifestSig(f);
+  document.getElementById('partsModal').hidden = false;
+}
+function closeParts(){ const m = document.getElementById('partsModal'); if(m) m.hidden = true; }
+function openJoinById(id){ const f = files.find(x=>x.id===id); if(f) openJoin(f); }
+function openJoin(f){
+  closeParts();
+  const parts = fileParts(f);
+  const n = parts.length;
+  const modal = document.getElementById('joinModal');
+  const bar = document.getElementById('joinBar');
+  const sub = document.getElementById('joinSub');
+  modal.hidden = false;
+  bar.style.width = '0%';
+  const steps = parts.map((p,i)=>{
+    const a = accountById(p.accountId);
+    return 'Baixando parte '+(i+1)+' de '+n+' · '+(a?a.email:'—');
+  });
+  steps.push('Conferindo o hash das '+n+' partes…');
+  steps.push('Juntando tudo em um arquivo só…');
+  if(joinTimer) clearInterval(joinTimer);
+  let pct = 0;
+  sub.textContent = steps[0];
+  joinTimer = setInterval(()=>{
+    pct = Math.min(100, pct + 2);
+    bar.style.width = pct+'%';
+    const idx = Math.min(steps.length-1, Math.floor(pct/100*steps.length));
+    sub.textContent = pct >= 100 ? 'Pronto! Arquivo montado e hash conferido.' : steps[idx];
+    if(pct >= 100){
+      clearInterval(joinTimer); joinTimer = null;
+      setTimeout(()=>{ if(modal.hidden === false) toast('“'+f.name+'” baixado e montado (demo).','ok'); }, 350);
+    }
+  }, 60);
+}
+function closeJoin(){
+  const m = document.getElementById('joinModal');
+  if(m) m.hidden = true;
+  if(joinTimer){ clearInterval(joinTimer); joinTimer = null; }
 }
 
 /* ===================== login ===================== */
@@ -1367,11 +2323,14 @@ function init(){
   hydrateIcons();
   loadBackup();
   loadPerms();
+  loadSettings();
+  seedAudit();
   initTheme();
   renderBackup();
   renderPerms();
   initLogin();
   renderAll();
+  renderAudit();
 
   document.querySelectorAll('[data-view]').forEach(b=>{
     b.addEventListener('click', ()=> showView(b.dataset.view));
@@ -1440,7 +2399,7 @@ function init(){
   const modal = document.getElementById('connectModal');
   if(modal) modal.addEventListener('click', e=>{ if(e.target===modal) closeConnect(); });
 
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeConnect(); closePerms(); } });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeConnect(); closePerms(); closeParts(); closeJoin(); closeTransfer(); closeImport(); } });
 
   // contas grid actions (event delegation)
   const ag = document.getElementById('accountsGrid');
@@ -1454,13 +2413,144 @@ function init(){
   // files actions
   const fg = document.getElementById('filesGrid');
   if(fg) fg.addEventListener('click', e=>{
+    const fav = e.target.closest('[data-fav]'); if(fav){ toggleFav(fav.dataset.fav); return; }
+    const jn = e.target.closest('[data-join]'); if(jn){ openJoinById(jn.dataset.join); return; }
+    const pt = e.target.closest('[data-parts]'); if(pt){ openParts(pt.dataset.parts); return; }
     const dl = e.target.closest('[data-dl]'); if(dl){ downloadFile(dl.dataset.dl); return; }
     const del = e.target.closest('[data-del]'); if(del){ deleteFile(del.dataset.del); }
+  });
+  // duplicatas: botão apagar dentro do painel de saúde
+  const dupList = document.getElementById('dupList');
+  if(dupList) dupList.addEventListener('click', e=>{
+    const del = e.target.closest('[data-del]'); if(del){ deleteFile(del.dataset.del); }
+  });
+
+  // partes / juntar / simulação
+  document.querySelectorAll('[data-close-parts]').forEach(b=> b.addEventListener('click', closeParts));
+  document.querySelectorAll('[data-close-join]').forEach(b=> b.addEventListener('click', closeJoin));
+  const partsJoin = document.getElementById('partsJoin');
+  if(partsJoin) partsJoin.addEventListener('click', ()=>{ if(partsFileId) openJoinById(partsFileId); });
+  const partsModal = document.getElementById('partsModal');
+  if(partsModal) partsModal.addEventListener('click', e=>{ if(e.target===partsModal) closeParts(); });
+  const joinModal = document.getElementById('joinModal');
+  if(joinModal) joinModal.addEventListener('click', e=>{ if(e.target===joinModal) closeJoin(); });
+  const simBig = document.getElementById('simBig');
+  if(simBig) simBig.addEventListener('click', ()=>{
+    const item = { id:uid(), name:'Filme de viagem 4K.mp4', sizeMB:17*1024, progress:0, status:'uploading', accEmail:'' };
+    queue.push(item);
+    simulateUpload(item);
+    renderQueue();
+    showView('enviar');
+    toast('Simulando um arquivo de 17 GB…', 'ok');
   });
 
   // search
   const search = document.getElementById('fileSearch');
   if(search) search.addEventListener('input', ()=>{ searchTerm = search.value; renderFiles(); });
+
+  // filtros de álbum / favoritos
+  const filters = document.getElementById('fileFilters');
+  if(filters) filters.addEventListener('click', e=>{
+    const c = e.target.closest('[data-filter]');
+    if(c){ activeFilter = c.dataset.filter; renderFiles(); }
+  });
+  // memórias
+  const memStrip = document.getElementById('memStrip');
+  if(memStrip) memStrip.addEventListener('click', e=>{
+    const m = e.target.closest('[data-memory]');
+    if(m) openMemory(decodeURIComponent(m.dataset.memory));
+  });
+
+  // estrela de favorito (delegação na grade)
+  // (já capturada em files actions abaixo via data-fav)
+  // saúde: verificar integridade, quarentena, limpeza, auditoria
+  const verifyBtn = document.getElementById('verifyBtn');
+  if(verifyBtn) verifyBtn.addEventListener('click', ()=>{
+    verifyDone = true;
+    const corrupt = corruptedParts();
+    logAudit('shield', corrupt.length ? 'Verificação encontrou '+corrupt.length+' parte(s) com problema' : 'Verificação de integridade concluída: tudo certo');
+    toast(corrupt.length ? 'Verificação: '+corrupt.length+' parte(s) com problema.' : 'Integridade OK — manifesto conferido.', corrupt.length?'warn':'ok');
+    renderHealth();
+    hydrateIcons();
+  });
+  const integ = document.getElementById('integrityList');
+  if(integ) integ.addEventListener('click', e=>{
+    const q = e.target.closest('[data-quarantine]');
+    if(q){ const [fid,idx] = q.dataset.quarantine.split(':'); quarantine(fid, +idx); }
+  });
+  const runClean = document.getElementById('runCleanup');
+  if(runClean) runClean.addEventListener('click', runCleanup);
+  const clearAuditBtn = document.getElementById('clearAudit');
+  if(clearAuditBtn) clearAuditBtn.addEventListener('click', ()=>{ audit = []; renderAudit(); toast('Log de auditoria limpo.', 'ok'); });
+
+  // freio de emergência
+  const resume = document.getElementById('resumeUploads');
+  if(resume) resume.addEventListener('click', resumeUploads);
+
+  // configurações extras (switch data-set)
+  document.querySelectorAll('[data-set]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const k = b.dataset.set;
+      settings[k] = !settings[k];
+      b.classList.toggle('on', settings[k]);
+      b.setAttribute('aria-checked', settings[k] ? 'true':'false');
+      saveSettings(); renderWidgetSettings();
+      if(k==='compress') toast(settings[k]?'Compressão ligada — economiza espaço.':'Compressão desligada.', '');
+      if(k==='thumbCache') toast(settings[k]?'Miniaturas guardadas no aparelho.':'Cache de miniaturas desligado.', '');
+      if(k==='brake') toast(settings[k]?'Freio de emergência ligado.':'Freio de emergência desligado.', '');
+    });
+  });
+  // buffer de streaming
+  document.querySelectorAll('#bufferSeg [data-buffer]').forEach(b=>{
+    b.addEventListener('click', ()=>{ settings.buffer = b.dataset.buffer; saveSettings(); renderWidgetSettings(); });
+  });
+  // multipart paralelo
+  document.querySelectorAll('#parSeg [data-par]').forEach(b=>{
+    b.addEventListener('click', ()=>{ settings.par = +b.dataset.par; saveSettings(); renderWidgetSettings(); });
+  });
+  // provedores de nuvem
+  const provRow = document.getElementById('provRow');
+  if(provRow) provRow.addEventListener('click', e=>{
+    const p = e.target.closest('[data-prov]');
+    if(p) addCloudAccount(p.dataset.prov);
+  });
+  // limpar cache
+  const clearCache = document.getElementById('clearCache');
+  if(clearCache) clearCache.addEventListener('click', ()=>{
+    cacheMB = 0; renderWidgetSettings(); toast('Cache de miniaturas limpo.', 'ok'); logAudit('trash','Cache de miniaturas limpo');
+  });
+  // adicionar widget
+  const addWidget = document.getElementById('addWidget');
+  if(addWidget) addWidget.addEventListener('click', ()=> toast('Widget adicionado à tela inicial (demo).', 'ok'));
+  // importar takeout
+  const importPhotos = document.getElementById('importPhotos');
+  if(importPhotos) importPhotos.addEventListener('click', openImport);
+  document.querySelectorAll('[data-close-import]').forEach(b=> b.addEventListener('click', closeImport));
+  const importModal = document.getElementById('importModal');
+  if(importModal) importModal.addEventListener('click', e=>{ if(e.target===importModal) closeImport(); });
+  const doImport = document.getElementById('doImport');
+  if(doImport) doImport.addEventListener('click', ()=>{
+    closeImport();
+    const batch = ['IMG_9001.jpg','IMG_9002.jpg','IMG_9003.jpg','VID_9004.mp4','IMG_9005.jpg'];
+    batch.forEach(n=>{ const item={ id:uid(), name:n, sizeMB: Math.round((2+Math.random()*40)*10)/10, progress:0, status:'uploading', accEmail:'' }; queue.push(item); simulateUpload(item); });
+    renderQueue(); showView('enviar');
+    logAudit('upload', 'Importação do Google Photos: '+batch.length+' arquivos enfileirados');
+    toast('Importando '+batch.length+' arquivos do Takeout (demo)…', 'ok');
+  });
+
+  // transferir celular ↔ PC
+  document.querySelectorAll('[data-open-transfer]').forEach(b=> b.addEventListener('click', openTransfer));
+  document.querySelectorAll('[data-close-transfer]').forEach(b=> b.addEventListener('click', closeTransfer));
+  const transferModal = document.getElementById('transferModal');
+  if(transferModal) transferModal.addEventListener('click', e=>{ if(e.target===transferModal) closeTransfer(); });
+  const copyLink = document.getElementById('copyLink');
+  if(copyLink) copyLink.addEventListener('click', ()=>{
+    const link = document.getElementById('pcLink').textContent;
+    try{ navigator.clipboard.writeText(link); }catch(e){}
+    toast('Link copiado. Abra no PC na mesma Wi-Fi.', 'ok');
+  });
+  const pairPc = document.getElementById('pairPc');
+  if(pairPc) pairPc.addEventListener('click', ()=>{ closeTransfer(); toast('Transferência iniciada — abra o link no PC.', 'ok'); logAudit('download','Transferência celular ↔ PC iniciada'); });
 
   // upload input + dropzone
   const fi = document.getElementById('fileInput');
