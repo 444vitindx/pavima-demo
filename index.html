@@ -111,7 +111,7 @@ a{color:var(--accent)}
 
 /* ---------- login ---------- */
 .login{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px}
-.login-card{width:100%;max-width:380px;padding:34px 28px 26px;text-align:center;animation:pop .6s var(--ease)}
+.login-card{width:100%;max-width:380px;padding:34px 28px 26px;text-align:center;animation:pop .6s var(--ease);max-height:calc(100dvh - 40px);overflow:auto}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 .brand{display:flex;align-items:center;gap:11px;justify-content:center}
 .brand .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
@@ -119,15 +119,26 @@ a{color:var(--accent)}
 .brand .name{font-family:var(--display);font-weight:700;font-size:1.32rem;letter-spacing:-.03em}
 .login h1{font-size:1.5rem;margin-top:26px}
 .login .sub{color:var(--text2);font-size:.94rem;margin-top:8px;line-height:1.55}
-.pin{display:flex;gap:10px;margin:24px 0 8px}
-.pin input{
-  flex:1;height:56px;border-radius:var(--radius-sm);text-align:center;font-size:1.5rem;letter-spacing:.5em;
-  font-family:var(--display);font-weight:600;color:var(--text);
-  background:var(--glass-soft);border:1px solid var(--line);outline:none;transition:border-color .2s, box-shadow .2s;
+/* passos de login/registro (API real) */
+.auth-step{display:flex;flex-direction:column;gap:10px;margin:22px 0 4px;text-align:left}
+.auth-step[hidden]{display:none!important}
+.auth-input{
+  width:100%;height:50px;padding:0 15px;border-radius:var(--radius-sm);font-size:.95rem;color:var(--text);
+  font-family:var(--font);background:var(--glass-soft);border:1px solid var(--line);outline:none;
+  transition:border-color .2s, box-shadow .2s;
 }
-.pin input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.auth-input::placeholder{color:var(--text3)}
+.auth-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.auth-code{text-align:center;font-size:1.5rem;letter-spacing:.5em;font-family:var(--display);font-weight:600;padding-left:24px}
+.auth-step .btn{width:100%}
+.auth-note{font-size:.84rem;color:var(--text2);line-height:1.55}
+.auth-note b{color:var(--text)}
+.auth-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px}
+.auth-links button{background:none;border:none;color:var(--accent);font-size:.82rem;font-weight:600;padding:4px}
+.auth-links button.muted-link{color:var(--text2);font-weight:500}
+.login .err{min-height:16px;font-size:.84rem;color:var(--danger);margin:10px 0 0;font-weight:500;text-align:center}
+.login .err.ok{color:var(--ok)}
 .login .hint{font-size:.8rem;color:var(--text3);margin-top:12px}
-.login .err{min-height:18px;font-size:.84rem;color:var(--danger);margin-top:8px;font-weight:500}
 .shake{animation:shake .4s}
 @keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-6px)}}
 
@@ -630,16 +641,47 @@ a{color:var(--accent)}
       </span>
       <span class="name">Pavima</span>
     </div>
-    <h1>Seu cofre no Drive</h1>
-    <p class="sub">Várias contas Google, um só lugar. Entre com seu PIN para abrir o painel.</p>
-    <form id="loginForm" autocomplete="off">
-      <div class="pin">
-        <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="PIN de acesso" />
+    <h1 id="authTitle">Seu cofre no Drive</h1>
+    <p class="sub" id="authSub">Várias contas Google, um só lugar. Entre para abrir o painel.</p>
+    <form id="authForm" autocomplete="off" novalidate>
+      <div class="err" id="authErr" role="alert"></div>
+
+      <div class="auth-step" data-step="login">
+        <input class="auth-input" id="loginId" type="text" placeholder="Email ou usuário" autocomplete="username" />
+        <input class="auth-input" id="loginPass" type="password" placeholder="Senha" autocomplete="current-password" />
+        <button class="btn btn-primary" type="submit">Entrar</button>
       </div>
-      <div class="err" id="loginErr" role="alert"></div>
-      <button class="btn btn-primary" type="submit" style="width:100%">Entrar</button>
+
+      <div class="auth-step" data-step="register" hidden>
+        <input class="auth-input" id="regUser" type="text" placeholder="Nome de usuário (3–20)" autocomplete="username" />
+        <input class="auth-input" id="regEmail" type="email" placeholder="Email" autocomplete="email" />
+        <input class="auth-input" id="regPass" type="password" placeholder="Senha (mín. 8)" autocomplete="new-password" />
+        <input class="auth-input" id="regPass2" type="password" placeholder="Repetir senha" autocomplete="new-password" />
+        <button class="btn btn-primary" type="submit">Criar conta</button>
+      </div>
+
+      <div class="auth-step" data-step="verify" hidden>
+        <p class="auth-note" id="verifyNote">Enviamos um código de 6 dígitos para o seu email.</p>
+        <input class="auth-input auth-code" id="verifyCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" />
+        <button class="btn btn-primary" type="submit">Confirmar código</button>
+      </div>
+
+      <div class="auth-step" data-step="forgot" hidden>
+        <p class="auth-note">Digite seu email e enviaremos um código para trocar a senha.</p>
+        <input class="auth-input" id="forgotEmail" type="email" placeholder="Email" autocomplete="email" />
+        <button class="btn btn-primary" type="submit">Enviar código</button>
+      </div>
+
+      <div class="auth-step" data-step="reset" hidden>
+        <p class="auth-note" id="resetNote">Digite o código recebido e a nova senha.</p>
+        <input class="auth-input auth-code" id="resetCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" />
+        <input class="auth-input" id="resetPass" type="password" placeholder="Nova senha (mín. 8)" autocomplete="new-password" />
+        <input class="auth-input" id="resetPass2" type="password" placeholder="Repetir nova senha" autocomplete="new-password" />
+        <button class="btn btn-primary" type="submit">Trocar senha</button>
+      </div>
     </form>
-    <p class="hint">Demonstração — o PIN é <b>1234</b></p>
+    <div class="auth-links" id="authNav"></div>
+    <p class="hint" id="authHint">Conecte suas contas Google e o Pavima cuida do resto.</p>
   </div>
 </div>
 
@@ -681,7 +723,7 @@ a{color:var(--accent)}
       <div class="spacer"></div>
       <span class="pill-demo">Demo</span>
       <button class="iconbtn" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Tema claro / escuro"></button>
-      <div class="avatar" title="Você">Y</div>
+      <div class="avatar" id="avatar" title="Você">P</div>
     </header>
 
     <main class="main">
@@ -2295,37 +2337,212 @@ function closeJoin(){
   if(joinTimer){ clearInterval(joinTimer); joinTimer = null; }
 }
 
-/* ===================== login ===================== */
-function enterApp(){
+/* ===================== auth (API real) ===================== */
+const API_BASE = 'https://pavima-api.srryasu.workers.dev';
+const TOKEN_KEY = 'pavima_token';
+const USER_KEY = 'pavima_user';
+
+function getToken(){ try{ return localStorage.getItem(TOKEN_KEY) || ''; }catch(e){ return ''; } }
+function setSession(token, user){
+  try{ localStorage.setItem(TOKEN_KEY, token); localStorage.setItem(USER_KEY, JSON.stringify(user||{})); }catch(e){}
+}
+function clearSession(){
+  try{ localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); }catch(e){}
+}
+function getUser(){ try{ return JSON.parse(localStorage.getItem(USER_KEY)||'{}'); }catch(e){ return {}; } }
+
+async function api(path, opt){
+  opt = opt || {};
+  const headers = { 'Content-Type':'application/json' };
+  if(opt.token) headers.Authorization = 'Bearer ' + opt.token;
+  const res = await fetch(API_BASE + path, {
+    method: opt.method || 'GET',
+    headers: headers,
+    body: opt.body ? JSON.stringify(opt.body) : undefined,
+  });
+  let data = {};
+  try{ data = await res.json(); }catch(e){}
+  return { ok: res.ok, status: res.status, data: data };
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+  });
+}
+
+let authStep = 'login';
+let verifyEmail = '';
+let resetEmail = '';
+
+const authCopy = {
+  login:    ['Seu cofre no Drive', 'Várias contas Google, um só lugar. Entre para abrir o painel.'],
+  register: ['Criar sua conta', 'É rápido. Depois confirmamos seu email com um código.'],
+  verify:   ['Confirme seu email', 'Enviamos um código de 6 dígitos. Ele expira em 15 minutos.'],
+  forgot:   ['Recuperar senha', 'Vamos enviar um código para você trocar a senha.'],
+  reset:    ['Nova senha', 'Digite o código recebido e escolha a nova senha.'],
+};
+
+function authMsg(text, ok){
+  const el = document.getElementById('authErr');
+  if(!el) return;
+  el.textContent = text || '';
+  el.classList.toggle('ok', !!ok);
+}
+
+function setAuthStep(step){
+  authStep = step;
+  document.querySelectorAll('.auth-step').forEach(function(el){ el.hidden = el.dataset.step !== step; });
+  const copy = authCopy[step] || authCopy.login;
+  const t = document.getElementById('authTitle'), s = document.getElementById('authSub');
+  if(t) t.textContent = copy[0];
+  if(s) s.textContent = copy[1];
+  authMsg('');
+  const nav = document.getElementById('authNav');
+  if(nav){
+    if(step === 'login'){
+      nav.innerHTML = '<button type="button" data-auth="register">Criar conta</button>' +
+                      '<button type="button" class="muted-link" data-auth="forgot">Esqueci a senha</button>';
+    } else if(step === 'register'){
+      nav.innerHTML = '<button type="button" class="muted-link" data-auth="login">Já tenho conta</button>';
+    } else if(step === 'verify'){
+      nav.innerHTML = '<button type="button" class="muted-link" data-auth="resend">Reenviar código</button>' +
+                      '<button type="button" class="muted-link" data-auth="login">Voltar</button>';
+    } else {
+      nav.innerHTML = '<button type="button" class="muted-link" data-auth="login">Voltar para entrar</button>';
+    }
+  }
+  const first = document.querySelector('.auth-step[data-step="' + step + '"] input');
+  if(first) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 60);
+}
+
+function showLogin(){
+  const app = document.getElementById('app'), login = document.getElementById('login');
+  if(app) app.hidden = true;
+  if(login) login.hidden = false;
+  ['loginId','loginPass','regUser','regEmail','regPass','regPass2','verifyCode','forgotEmail','resetCode','resetPass','resetPass2'].forEach(function(id){
+    const el = document.getElementById(id); if(el) el.value = '';
+  });
+  setAuthStep('login');
+}
+
+function enterApp(user){
   document.getElementById('login').hidden = true;
   document.getElementById('app').hidden = false;
-  try{ sessionStorage.setItem('pavima_auth','1'); }catch(e){}
+  const u = user || getUser() || {};
+  const av = document.getElementById('avatar');
+  if(av){ av.textContent = (u.username || 'P').charAt(0).toUpperCase(); av.title = u.email || 'Você'; }
   renderAll();
   renderPerms();
   showView('painel');
   maybePromptPerms();
 }
-function initLogin(){
-  const form = document.getElementById('loginForm');
-  const input = document.getElementById('pin');
-  const err = document.getElementById('loginErr');
-  form.addEventListener('submit', e=>{
-    e.preventDefault();
-    if(input.value.trim() === '1234'){
-      err.textContent = '';
-      enterApp();
-    } else {
-      err.textContent = 'PIN incorreto. Na demo é 1234.';
-      err.parentElement.classList.add('shake');
-      setTimeout(()=>err.parentElement.classList.remove('shake'), 450);
-      input.value='';
-      input.focus();
+
+async function doResend(){
+  if(!verifyEmail){ authMsg('Volte e crie a conta de novo.'); return; }
+  authMsg('Reenviando...', true);
+  try{
+    const r = await api('/api/auth/resend', { method:'POST', body:{ email: verifyEmail } });
+    authMsg((r.data && (r.data.message || r.data.error)) || (r.ok ? 'Código reenviado.' : 'Não foi possível reenviar.'), r.ok);
+  }catch(e){ authMsg('Sem conexão. Tente novamente.'); }
+}
+
+async function onAuthSubmit(ev){
+  ev.preventDefault();
+  const btn = ev.target.querySelector('.auth-step:not([hidden]) button[type="submit"]');
+  const label = btn ? btn.textContent : '';
+  const busy = function(on){ if(btn){ btn.disabled = on; btn.textContent = on ? 'Aguarde...' : label; } };
+  authMsg('');
+  try{
+    if(authStep === 'login'){
+      const identifier = document.getElementById('loginId').value.trim();
+      const password = document.getElementById('loginPass').value;
+      if(!identifier || !password){ authMsg('Preencha email/usuário e senha.'); return; }
+      busy(true);
+      const r = await api('/api/auth/login', { method:'POST', body:{ identifier: identifier, password: password } });
+      if(!r.ok){
+        if(r.data && r.data.needsVerify){
+          verifyEmail = r.data.email || identifier;
+          document.getElementById('verifyNote').innerHTML = 'Confirme seu email. Código enviado para <b>' + escapeHtml(verifyEmail) + '</b>.';
+          setAuthStep('verify');
+          return;
+        }
+        authMsg((r.data && r.data.error) || 'Não foi possível entrar.');
+        return;
+      }
+      setSession(r.data.token, r.data.user);
+      enterApp(r.data.user);
     }
+    else if(authStep === 'register'){
+      const username = document.getElementById('regUser').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPass').value;
+      const pass2 = document.getElementById('regPass2').value;
+      if(password !== pass2){ authMsg('As senhas não conferem.'); return; }
+      busy(true);
+      const r = await api('/api/auth/register', { method:'POST', body:{ username: username, email: email, password: password } });
+      if(!r.ok){ authMsg((r.data && r.data.error) || 'Não foi possível criar a conta.'); return; }
+      verifyEmail = email;
+      document.getElementById('verifyNote').innerHTML = 'Enviamos um código para <b>' + escapeHtml(email) + '</b>. Digite abaixo para confirmar.';
+      document.getElementById('verifyCode').value = '';
+      setAuthStep('verify');
+    }
+    else if(authStep === 'verify'){
+      const code = document.getElementById('verifyCode').value.replace(/\D/g,'');
+      if(code.length !== 6){ authMsg('Digite os 6 dígitos do código.'); return; }
+      busy(true);
+      const r = await api('/api/auth/verify', { method:'POST', body:{ email: verifyEmail, code: code } });
+      if(!r.ok){ authMsg((r.data && r.data.error) || 'Código inválido.'); return; }
+      setSession(r.data.token, r.data.user);
+      enterApp(r.data.user);
+    }
+    else if(authStep === 'forgot'){
+      const email = document.getElementById('forgotEmail').value.trim();
+      if(!email){ authMsg('Informe seu email.'); return; }
+      busy(true);
+      const r = await api('/api/auth/forgot', { method:'POST', body:{ email: email } });
+      resetEmail = email;
+      document.getElementById('resetNote').innerHTML = 'Se o email existir, enviamos um código. Digite o código e a nova senha.';
+      setAuthStep('reset');
+      authMsg((r.data && r.data.message) || 'Verifique seu email.', true);
+    }
+    else if(authStep === 'reset'){
+      const code = document.getElementById('resetCode').value.replace(/\D/g,'');
+      const password = document.getElementById('resetPass').value;
+      const pass2 = document.getElementById('resetPass2').value;
+      if(code.length !== 6){ authMsg('Digite os 6 dígitos do código.'); return; }
+      if(password !== pass2){ authMsg('As senhas não conferem.'); return; }
+      busy(true);
+      const r = await api('/api/auth/reset', { method:'POST', body:{ email: resetEmail, code: code, password: password } });
+      if(!r.ok){ authMsg((r.data && r.data.error) || 'Não foi possível trocar a senha.'); return; }
+      setAuthStep('login');
+      document.getElementById('loginId').value = resetEmail || '';
+      authMsg('Senha alterada. Entre com a nova senha.', true);
+    }
+  }catch(err){
+    authMsg('Sem conexão com o servidor. Tente novamente.');
+  }finally{
+    busy(false);
+  }
+}
+
+function initLogin(){
+  const form = document.getElementById('authForm');
+  if(form) form.addEventListener('submit', onAuthSubmit);
+  const nav = document.getElementById('authNav');
+  if(nav) nav.addEventListener('click', function(e){
+    const b = e.target.closest('[data-auth]');
+    if(!b) return;
+    const a = b.dataset.auth;
+    if(a === 'resend'){ doResend(); return; }
+    setAuthStep(a);
   });
-  let authed = false;
-  try{ authed = sessionStorage.getItem('pavima_auth')==='1'; }catch(e){}
-  if(authed) enterApp();
-  else setTimeout(()=>{ try{ input.focus(); }catch(e){} }, 300);
+  const token = getToken();
+  if(!token){ setAuthStep('login'); return; }
+  api('/api/auth/me', { token: token }).then(function(r){
+    if(r.ok && r.data.user){ enterApp(r.data.user); }
+    else { showLogin(); }
+  }).catch(function(){ showLogin(); });
 }
 
 /* ===================== wire up ===================== */
@@ -2575,10 +2792,10 @@ function init(){
   // logout
   const out = document.getElementById('logoutBtn');
   if(out) out.addEventListener('click', ()=>{
-    try{ sessionStorage.removeItem('pavima_auth'); }catch(e){}
-    document.getElementById('app').hidden = true;
-    document.getElementById('login').hidden = false;
-    document.getElementById('pin').value = '';
+    const token = getToken();
+    if(token) api('/api/auth/logout', { method:'POST', token: token }).catch(()=>{});
+    clearSession();
+    showLogin();
     toast('Sessão encerrada.', 'ok');
   });
 }

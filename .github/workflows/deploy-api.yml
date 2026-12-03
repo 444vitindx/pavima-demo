@@ -1,0 +1,47 @@
+name: Deploy Pavima API
+
+# Manual de propósito: só roda quando você clicar em Run workflow.
+# Evita falhar antes de a conta Cloudflare e os segredos existirem.
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rodar testes da API
+        run: node test/run.mjs
+
+      - name: Publicar no Cloudflare Workers (+ secrets de email)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          workingDirectory: server
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          # Estes nomes viram "secrets" do Worker; os valores vêm das env abaixo.
+          secrets: |
+            BREVO_API_KEY
+            MAILJET_API_KEY
+            MAILJET_SECRET_KEY
+            SENDGRID_API_KEY
+            PEPPER
+            EMAIL_FROM
+            EMAIL_PROVIDERS
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          MAILJET_API_KEY: ${{ secrets.MAILJET_API_KEY }}
+          MAILJET_SECRET_KEY: ${{ secrets.MAILJET_SECRET_KEY }}
+          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          PEPPER: ${{ secrets.PEPPER }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_PROVIDERS: ${{ secrets.EMAIL_PROVIDERS }}

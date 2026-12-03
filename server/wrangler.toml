@@ -1,0 +1,30 @@
+# Pavima API — Cloudflare Worker + D1
+name = "pavima-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Banco D1. Troque database_id pelo seu (wrangler d1 create pavima).
+[[d1_databases]]
+binding = "DB"
+database_name = "pavima"
+database_id = "COLE_AQUI_O_DATABASE_ID"
+
+[vars]
+# Origens do navegador/app autorizadas a chamar a API (separar por vírgula).
+ALLOWED_ORIGINS = "https://444vitindx.github.io,http://localhost:8484,http://127.0.0.1:8484"
+# Remetente verificado no provedor de email.
+EMAIL_FROM = "Pavima <nao-responda@seudominio.com>"
+# Nome do app (usado nos emails).
+APP_NAME = "Pavima"
+
+# --- POOL de provedores de email (vários grátis, troca automática) ---
+# Ordem de uso. Quando um estoura o limite diário, cai para o próximo.
+# Deixe só os que você tiver configurado. Use "dev" para testar sem enviar.
+EMAIL_PROVIDERS = "dev"
+# Limites grátis: brevo=300/dia, mailjet=200/dia, sendgrid=100/dia.
+
+# Segredos (NUNCA aqui). Configure com:
+#   wrangler secret put BREVO_API_KEY
+#   wrangler secret put MAILJET_API_KEY      e   wrangler secret put MAILJET_SECRET_KEY
+#   wrangler secret put SENDGRID_API_KEY
+#   wrangler secret put PEPPER               (opcional: string aleatória extra no hash)

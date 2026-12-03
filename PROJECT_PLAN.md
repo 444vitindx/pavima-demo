@@ -82,3 +82,32 @@ PWA ou web agora + app depois).
 - Regra mantida: 100% grátis, sem cartão. Vários itens são simulação de UI
   (manifesto, médias, pareamento PC); a lógica real entra na Fase 2.
 - Validação: node --check + jsdom 33 asserts.
+
+## Fase 2 — Backend de login/registro (início 2026-12-03)
+- Yasu escolheu começar a Fase 2 pelo **login/registro** (opção 1).
+- Stack confirmada: **Cloudflare Worker + D1** (grátis, sem cartão).
+- Arquitetura: API faz o trabalho; app só chama a API; arquivos vão direto ao
+  Google (não passam pela API).
+- Implementado em `server/`: registro, verificação por código (email OTP),
+  login (email/usuário + senha), sessão por token, logout, "esqueci a senha".
+  Segurança: PBKDF2-SHA256 (100k) — escolhido porque bcrypt estoura o limite
+  de 10ms de CPU do Workers Free; token salvo em hash; OTP 15min + 5 tentativas;
+  rate-limit; mensagens genéricas no login/reset.
+- Email grátis: Resend (100/dia) ou Brevo (300/dia); em dev o código sai no log.
+- Testes: `cd server && node test/run.mjs` → 31 ok (fluxo completo, sem
+  Cloudflare, usando node:sqlite como D1).
+- Deploy: `server/README.md` + workflow manual `.github/workflows/deploy-api.yml`.
+- Pendente: conta Cloudflare + escolher provedor de email + publicar o Worker;
+  depois conectar o app (substituir o PIN da demo pelo login real).
+
+## Pool de provedores de email (2026-12-03)
+- Yasu: usar VÁRIOS provedores grátis e, quando o limite de um acaba, cair para
+  o próximo — mesma ideia do pool de contas do Drive. Escolhida essa abordagem
+  em vez de Gmail próprio (Gmail pessoal = 500/dia, arrisca suspensão; Workers
+  não abre SMTP).
+- Implementado: `server/src/email_pool.js` (rotação por ordem, contador por
+  provedor/dia em D1 `email_usage`, cooldown até meia-noite UTC em 429/quota,
+  nunca "finge que enviou" — se todos falham, devolve erro e o handler avisa).
+- Adaptadores: brevo (300/dia), mailjet (200/dia), sendgrid (100/dia) e dev.
+  Soma dá ~600/dia grátis com 3 contas. Config `EMAIL_PROVIDERS` + secrets.
+- Testes: 37 ok (inclui rotação, limite, quota e cooldown).
