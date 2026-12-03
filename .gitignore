@@ -1,0 +1,12 @@
+# Memória local do projeto (não publicar)
+AGENTS.md
+TASK.md
+
+# Dependências e segredos
+node_modules/
+server/node_modules/
+.wrangler/
+.env
+.env.*
+*.log
+.DS_Store
