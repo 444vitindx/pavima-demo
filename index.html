@@ -1183,9 +1183,10 @@ a{color:var(--accent)}
     </div>
     <div class="m-actions">
       <button class="btn btn-ghost" data-close-connect>Fechar</button>
+      <button class="btn btn-primary" id="doConnectGoogle" hidden><span data-icon="plus"></span> Conectar conta Google</button>
       <button class="btn btn-primary" id="addSample"><span data-icon="plus"></span> Adicionar conta de exemplo</button>
     </div>
-    <p class="note">Demonstração — nenhum login real será pedido agora.</p>
+    <p class="note" id="connectNote">Demonstração — nenhum login real será pedido agora.</p>
   </div>
 </div>
 
@@ -1348,6 +1349,16 @@ function hydrateIcons(root=document){
 
 /* ===================== state ===================== */
 const CAP = 14; // GB por conta
+const GB = 1024 * 1024 * 1024;
+let demoPreview = false;
+try { demoPreview = new URLSearchParams(location.search).has('demo'); } catch(e) {}
+let realPolicy = CAP * GB;
+let realConfigured = false;
+let realLoaded = false;
+function accFreeGB(a){
+  if(a && a.freeBytes != null) return a.freeBytes / GB;
+  return Math.max(0, CAP - ((a && a.used) || 0));
+}
 const uid = () => Math.random().toString(36).slice(2,10);
 let accounts = [
   { id:uid(), email:'yasu.principal@gmail.com', used:3.4, provider:'drive' },
@@ -1483,6 +1494,15 @@ function renderAccounts(){
   if(mini) mini.innerHTML = accounts.map(accountRowHTML).join('') || '';
   const grid = document.getElementById('accountsGrid');
   if(grid){
+    if(!accounts.length){
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">'+
+        '<span data-icon="drive" data-size="34"></span>'+
+        '<h3>Nenhuma conta conectada</h3>'+
+        '<p>Conecte uma conta Google para começar. Cada conta guarda até 14 GB.</p>'+
+        '<button class="btn btn-primary" data-open-connect style="margin-top:10px"><span data-icon="plus"></span> Conectar Google Drive</button>'+
+        '</div>';
+      hydrateIcons(grid);
+    } else {
     grid.innerHTML = accounts.map((a,i)=>{
       const pct = Math.min(100, a.used/CAP*100);
       const cls = pct>=95 ? 'danger' : (pct>=82 ? 'warn' : '');
@@ -1501,6 +1521,7 @@ function renderAccounts(){
         '</div>';
     }).join('');
     hydrateIcons(grid);
+    }
   }
 }
 
@@ -1563,6 +1584,13 @@ function matchesSearch(f){
 function renderMemories(){
   const strip = document.getElementById('memStrip');
   if(!strip) return;
+  if(!demoPreview && realLoaded){
+    strip.innerHTML = '<div class="empty" style="padding:18px 6px">'+
+      '<p>As memórias “Este dia” aparecem quando o cofre tiver fotos e vídeos seus.</p></div>';
+    const c0 = document.getElementById('memCount');
+    if(c0) c0.textContent = '';
+    return;
+  }
   strip.innerHTML = memories.map(m=>
     '<button class="mem-card" data-memory="'+encodeURIComponent(m.name)+'" aria-label="Lembrança: '+m.name+'">'+
     '<div class="mem-thumb" style="background:linear-gradient(150deg,'+m.color+',rgba(0,0,0,.35))">'+icon(m.icon,26)+'</div>'+
@@ -1640,7 +1668,7 @@ function renderQueue(){
     const err = it.status==='error';
     const paused = it.status==='paused';
     const pctLabel = done ? '100%' : Math.round(it.progress)+'%';
-    const maxFree = Math.max.apply(null, accounts.map(a=>CAP-a.used).concat(0));
+    const maxFree = Math.max.apply(null, accounts.map(a=>accFreeGB(a)).concat(0));
     const willSplit = !done && !err && (it.sizeMB/1024) > maxFree;
     const parts = willSplit ? Math.max(2, Math.ceil(it.sizeMB/1024/CAP)) : 1;
     const meta = err ? 'Sem espaço — conecte outra conta'
@@ -1969,7 +1997,8 @@ function enqueueFiles(fileList){
     }
     const item = { id:uid(), name:f.name, sizeMB: bytesToMB(f.size), progress:0, status:'uploading', accEmail:'' };
     queue.push(item);
-    simulateUpload(item);
+    if(demoPreview) simulateUpload(item);
+    else realUploadFile(item, f);
     ref++;
   });
   renderQueue();
@@ -1992,13 +2021,13 @@ function simulateUpload(item){
 }
 /* divide o arquivo em partes de até 14 GB, usando o espaço livre de cada conta */
 function planParts(sizeGB){
-  const order = accounts.slice().sort((a,b)=>(CAP-b.used)-(CAP-a.used));
+  const order = accounts.slice().sort((a,b)=>accFreeGB(b)-accFreeGB(a));
   let left = sizeGB;
   const out = [];
   for(const a of order){
     if(left <= 0.001) break;
-    const free = Math.max(0, CAP - a.used);
-    const take = Math.min(free, CAP, left);
+    const free = Math.min(CAP, accFreeGB(a));
+    const take = Math.min(free, left);
     if(take > 0.001){ out.push({ accountId:a.id, sizeGB:take }); left -= take; }
   }
   return left > 0.001 ? null : out;
@@ -2217,7 +2246,8 @@ function openImport(){ document.getElementById('importModal').hidden = false; }
 function closeImport(){ document.getElementById('importModal').hidden = true; }
 function addCloudAccount(provider){
   const LABEL = { drive:'Google Drive', mega:'Mega', onedrive:'OneDrive', dropbox:'Dropbox' };
-  if(provider==='drive'){ toast('Google Drive já está no cofre.', ''); return; }
+  if(provider==='drive'){ connectGoogle(); return; }
+  if(!demoPreview){ toast('Por enquanto o cofre conecta contas Google Drive. Mega/OneDrive/Dropbox entram depois.', 'warn'); return; }
   const email = 'pavima.'+provider+'@'+provider+'.com';
   if(accounts.some(a=>a.email===email)){ toast(LABEL[provider]+' já está no pool.', ''); return; }
   accounts.push({ id:uid(), email, used:0, provider });
@@ -2233,9 +2263,21 @@ function addSample(){
   closeConnect();
   toast('Conta de exemplo conectada (demo).', 'ok');
 }
-function removeAccount(id){
+async function removeAccount(id){
   const a = accountById(id);
   if(!a) return;
+  if(a.real){
+    const token = getToken();
+    if(!token){ showLogin(); return; }
+    try{
+      const r = await api('/api/google/disconnect', { method:'POST', token: token, body:{ accountId:id } });
+      if(!r.ok){ toast((r.data && r.data.error) || 'Não foi possível remover a conta.', 'warn'); return; }
+      await loadReal();
+      toast('Conta desconectada do cofre.', 'ok');
+      logAudit('trash', 'Conta Google desconectada do cofre');
+    }catch(e){ toast('Sem conexão com o servidor.', 'err'); }
+    return;
+  }
   if(files.some(f=>fileParts(f).some(p=>p.accountId===id))){
     toast('Essa conta guarda partes de arquivos. Apague esses arquivos antes.', 'warn');
     return;
@@ -2244,9 +2286,21 @@ function removeAccount(id){
   renderAll();
   toast('Conta removida.', 'ok');
 }
-function deleteFile(id){
+async function deleteFile(id){
   const f = files.find(x=>x.id===id);
   if(!f) return;
+  if(f.real){
+    const token = getToken();
+    if(!token){ showLogin(); return; }
+    try{
+      const r = await api('/api/drive/delete', { method:'POST', token: token, body:{ fileId:f.id } });
+      if(!r.ok){ toast((r.data && r.data.error) || 'Não foi possível apagar agora.', 'err'); return; }
+      await loadReal();
+      logAudit('trash', '“'+f.name+'” apagado do cofre');
+      toast('Arquivo apagado do cofre.', 'ok');
+    }catch(e){ toast('Sem conexão com o servidor.', 'err'); }
+    return;
+  }
   fileParts(f).forEach(p=>{
     const a = accountById(p.accountId);
     if(a) a.used = Math.max(0, Math.round((a.used - p.sizeMB/1024)*100)/100);
@@ -2268,9 +2322,20 @@ function openMemory(name){
   if(f){ showView('arquivos'); searchTerm = f.name.split(' ')[0]; const s=document.getElementById('fileSearch'); if(s) s.value=searchTerm; renderFiles(); }
   else { toast('Lembrança de '+name+' — arquivo antigo (demo).', ''); }
 }
-function downloadFile(id){
+async function downloadFile(id){
   const f = files.find(x=>x.id===id);
   if(!f) return;
+  if(f.real){
+    const token = getToken();
+    if(!token){ showLogin(); return; }
+    toast('Preparando download de “'+f.name+'”…', 'ok');
+    try{
+      const r = await api('/api/drive/link', { method:'POST', token: token, body:{ fileId:f.id } });
+      if(!r.ok){ toast((r.data && r.data.error) || 'Não foi possível baixar.', 'err'); return; }
+      location.href = r.data.url;
+    }catch(e){ toast('Sem conexão com o servidor.', 'err'); }
+    return;
+  }
   if(fileParts(f).length > 1){ openJoin(f); return; }
   toast('Baixando “'+f.name+'” (demo)…', 'ok');
 }
@@ -2304,6 +2369,7 @@ function closeParts(){ const m = document.getElementById('partsModal'); if(m) m.
 function openJoinById(id){ const f = files.find(x=>x.id===id); if(f) openJoin(f); }
 function openJoin(f){
   closeParts();
+  if(f.real){ downloadFile(f.id); return; }
   const parts = fileParts(f);
   const n = parts.length;
   const modal = document.getElementById('joinModal');
@@ -2371,6 +2437,212 @@ function escapeHtml(s){
   });
 }
 
+/* ================= modo real: contas Google + arquivos do cofre ================= */
+function mapRealAccount(a){
+  const usedGB = a.usedBytes != null ? a.usedBytes/GB : Math.max(0, CAP - accFreeGB(a));
+  return {
+    id: a.id,
+    email: a.email || 'Conta Google',
+    used: Math.round(usedGB*100)/100,
+    freeBytes: a.freeBytes != null ? a.freeBytes : null,
+    provider: 'drive',
+    real: true,
+  };
+}
+function mapRealFile(f){
+  return {
+    id: f.id,
+    name: f.name,
+    sizeMB: (Number(f.size)||0)/1024/1024,
+    when: 'No cofre',
+    status: f.status,
+    parts: (f.parts||[]).map(p=>({
+      accountId: p.accountId,
+      sizeMB: (Number(p.size)||0)/1024/1024,
+      md5: p.md5 || '',
+      done: p.status === 'done',
+    })),
+    album: null, tags: [], fav: false,
+    real: true,
+  };
+}
+async function loadReal(){
+  const token = getToken();
+  if(!token) return;
+  try{
+    const res = await Promise.all([
+      api('/api/google/accounts', { token: token }),
+      api('/api/drive/files', { token: token }),
+    ]);
+    const a = res[0], f = res[1];
+    if(a.ok){
+      accounts = (a.data.accounts||[]).map(mapRealAccount);
+      realPolicy = Number(a.data.policyBytes) || CAP*GB;
+      realConfigured = !!a.data.configured;
+      realLoaded = true;
+    }
+    if(f.ok) files = (f.data.files||[]).map(mapRealFile);
+    if(!a.ok && !f.ok){ accounts = []; files = []; }
+    renderAll();
+    renderMemories();
+  }catch(e){
+    toast('Sem conexão com o servidor. Tente novamente.', 'err');
+  }
+}
+async function connectGoogle(){
+  closeConnect();
+  const token = getToken();
+  if(!token){ showLogin(); return; }
+  try{
+    const r = await api('/api/google/connect', { method:'POST', token: token });
+    if(r.status === 503){ toast('O Google Drive ainda não está configurado no servidor.', 'warn'); return; }
+    if(!r.ok || !r.data.url){ toast((r.data && r.data.error) || 'Não foi possível abrir o Google.', 'err'); return; }
+    location.href = r.data.url;
+  }catch(e){
+    toast('Sem conexão com o servidor.', 'err');
+  }
+}
+async function handleGoogleReturn(){
+  let status = '';
+  try{ status = new URLSearchParams(location.search).get('google') || ''; }catch(e){}
+  if(!status) return;
+  if(status === 'ok'){ toast('Conta Google conectada ao cofre.', 'ok'); await loadReal(); }
+  else if(status === 'cancel'){ toast('Conexão com o Google cancelada.', 'warn'); }
+  else { toast('Não foi possível conectar a conta Google. Tente de novo.', 'err'); }
+  try{
+    const u = new URL(location.href);
+    u.searchParams.delete('google');
+    history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+  }catch(e){}
+}
+/* envia o blob em pedaços de 8 MB para a URL resumível do Google */
+function putBlob(url, blob, onProgress){
+  return new Promise(function(resolve, reject){
+    const CHUNK = 8 * 1024 * 1024;
+    let offset = 0, last = {};
+    if(!blob.size){ resolve({}); return; }
+    function sendChunk(){
+      const end = Math.min(blob.size, offset + CHUNK);
+      const chunk = blob.slice(offset, end);
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', url, true);
+      xhr.setRequestHeader('Content-Type', blob.type || 'application/octet-stream');
+      xhr.setRequestHeader('Content-Range', 'bytes '+offset+'-'+(end-1)+'/'+blob.size);
+      xhr.upload.onprogress = function(ev){
+        if(ev.lengthComputable && onProgress) onProgress(offset + ev.loaded);
+      };
+      xhr.onload = function(){
+        if(xhr.status === 308){
+          offset = end;
+          if(onProgress) onProgress(offset);
+          sendChunk();
+          return;
+        }
+        if(xhr.status >= 200 && xhr.status < 300){
+          try{ last = JSON.parse(xhr.responseText || '{}'); }catch(e){ last = {}; }
+          offset = end;
+          if(offset >= blob.size) resolve(last); else sendChunk();
+          return;
+        }
+        reject(new Error('O Google recusou parte do envio (HTTP '+xhr.status+').'));
+      };
+      xhr.onerror = function(){ reject(new Error('Falha de rede durante o envio.')); };
+      xhr.send(chunk);
+    }
+    sendChunk();
+  });
+}
+function failUpload(item, msg){
+  item.status = 'error';
+  toast(msg, 'err');
+  logAudit('shield', 'Envio de “'+item.name+'” falhou: '+msg);
+  if(settings && settings.brake && !brakeTripped){
+    brakeTripped = true;
+    const banner = document.getElementById('brakeBanner');
+    if(banner) banner.hidden = false;
+    toast('Freio de emergência: restante da fila pausado.', 'warn');
+    logAudit('shield', 'Freio de emergência ativado após falha de envio');
+  }
+  renderQueue();
+  setTimeout(function(){ queue = queue.filter(function(q){ return q!==item; }); renderQueue(); }, 3600);
+}
+async function realUploadFile(item, file){
+  const token = getToken();
+  if(!accounts.length){ failUpload(item, 'Conecte uma conta Google antes de enviar.'); return; }
+  if(!realConfigured){ failUpload(item, 'O Google Drive ainda não está configurado no servidor.'); return; }
+
+  /* planeja as partes com o espaço real de cada conta */
+  const order = accounts.slice().sort(function(a,b){ return accFreeGB(b)-accFreeGB(a); });
+  const partsPlan = [];
+  let left = file.size, offset = 0;
+  for(const a of order){
+    if(left <= 0) break;
+    const free = Math.max(0, Math.round(accFreeGB(a) * GB));
+    const take = Math.min(free, left);
+    if(take > 0){ partsPlan.push({ accountId:a.id, offset:offset, size:take }); offset += take; left -= take; }
+  }
+  if(left > 0){ failUpload(item, 'Espaço insuficiente: conecte mais uma conta.'); return; }
+
+  let created;
+  try{
+    created = await api('/api/drive/create', {
+      method:'POST', token: token,
+      body:{ name:file.name, size:file.size, mime:file.type || 'application/octet-stream', parts:partsPlan },
+    });
+  }catch(e){ failUpload(item, 'Sem conexão com o servidor.'); return; }
+  if(!created.ok){ failUpload(item, (created.data && created.data.error) || 'Não foi possível planejar o envio.'); return; }
+
+  const parts = created.data.parts || [];
+  item.partsTotal = parts.length;
+  item.partsDone = 0;
+  item.accEmail = parts.length > 1 ? parts.length+' partes' : ((accountById(parts[0].accountId) || {}).email || '');
+  renderQueue();
+
+  try{
+    for(let i=0;i<parts.length;i++){
+      const p = parts[i];
+      const ses = await api('/api/google/session', { method:'POST', token: token, body:{ partId:p.id } });
+      if(!ses.ok) throw new Error((ses.data && ses.data.error) || 'O Google recusou a sessão de envio.');
+      if(ses.data.alreadyDone){ item.partsDone++; continue; }
+
+      const blob = file.slice(p.offset, p.offset + p.size);
+      const done = await putBlob(ses.data.url, blob, function(sent){
+        const base = (item.partsDone / parts.length) * 100;
+        item.progress = Math.min(99, base + (sent / blob.size) * (100 / parts.length));
+        renderQueue();
+      });
+      const mark = await api('/api/google/complete', {
+        method:'POST', token: token,
+        body:{ partId:p.id, driveFileId:done.id || '', md5:done.md5Checksum || '' },
+      });
+      if(!mark.ok) throw new Error((mark.data && mark.data.error) || 'Não foi possível registrar a parte enviada.');
+      item.partsDone++;
+      item.progress = Math.min(99, (item.partsDone / parts.length) * 100);
+      renderQueue();
+    }
+    item.progress = 100;
+    item.status = 'done';
+    toast(parts.length > 1
+      ? '“'+file.name+'” enviado em '+parts.length+' partes.'
+      : '“'+file.name+'” enviado.', 'ok');
+    logAudit('upload', '“'+file.name+'” enviado' + (parts.length>1 ? ' em '+parts.length+' partes' : ''));
+  }catch(err){
+    item.status = 'error';
+    toast(err.message || 'Falha no envio.', 'err');
+    logAudit('shield', 'Envio de “'+file.name+'” falhou: '+(err.message||'erro'));
+    if(settings && settings.brake && !brakeTripped){
+      brakeTripped = true;
+      const banner = document.getElementById('brakeBanner');
+      if(banner) banner.hidden = false;
+      toast('Freio de emergência: restante da fila pausado.', 'warn');
+    }
+  }finally{
+    renderQueue();
+    await loadReal();
+    setTimeout(function(){ queue = queue.filter(function(q){ return q!==item; }); renderQueue(); }, 2800);
+  }
+}
+
 let authStep = 'login';
 let verifyEmail = '';
 let resetEmail = '';
@@ -2432,10 +2704,23 @@ function enterApp(user){
   const u = user || getUser() || {};
   const av = document.getElementById('avatar');
   if(av){ av.textContent = (u.username || 'P').charAt(0).toUpperCase(); av.title = u.email || 'Você'; }
+  if(!demoPreview){
+    const sim = document.getElementById('simBig'); if(sim) sim.hidden = true;
+    const sample = document.getElementById('addSample'); if(sample) sample.hidden = true;
+    const note = document.getElementById('connectNote');
+    if(note) note.textContent = 'Você será levado ao Google para escolher a conta e autorizar uma vez.';
+    const btnReal = document.getElementById('doConnectGoogle'); if(btnReal) btnReal.hidden = false;
+  } else {
+    const note = document.getElementById('connectNote');
+    if(note) note.textContent = 'Demonstração — nenhum login real será pedido agora.';
+    const btnReal = document.getElementById('doConnectGoogle'); if(btnReal) btnReal.hidden = true;
+  }
   renderAll();
   renderPerms();
   showView('painel');
   maybePromptPerms();
+  if(!demoPreview){ loadReal(); }
+  handleGoogleReturn();
 }
 
 async function doResend(){
@@ -2610,6 +2895,8 @@ function init(){
   if(runBtn) runBtn.addEventListener('click', runBackupNow);
 
   document.querySelectorAll('[data-open-connect]').forEach(b=> b.addEventListener('click', openConnect));
+  const accGridEl = document.getElementById('accountsGrid');
+  if(accGridEl) accGridEl.addEventListener('click', e=>{ if(e.target.closest('[data-open-connect]')) openConnect(); });
   document.querySelectorAll('[data-close-connect]').forEach(b=> b.addEventListener('click', closeConnect));
   document.querySelectorAll('[data-open-perms]').forEach(b=> b.addEventListener('click', openPerms));
   document.querySelectorAll('[data-close-perms]').forEach(b=> b.addEventListener('click', closePerms));
@@ -2623,6 +2910,8 @@ function init(){
   if(permModal) permModal.addEventListener('click', e=>{ if(e.target===permModal) closePerms(); });
   const addBtn = document.getElementById('addSample');
   if(addBtn) addBtn.addEventListener('click', addSample);
+  const doConnect = document.getElementById('doConnectGoogle');
+  if(doConnect) doConnect.addEventListener('click', connectGoogle);
   const modal = document.getElementById('connectModal');
   if(modal) modal.addEventListener('click', e=>{ if(e.target===modal) closeConnect(); });
 
@@ -2795,6 +3084,8 @@ function init(){
     const token = getToken();
     if(token) api('/api/auth/logout', { method:'POST', token: token }).catch(()=>{});
     clearSession();
+    accounts = []; files = []; realLoaded = false; realConfigured = false;
+    renderAll(); renderMemories();
     showLogin();
     toast('Sessão encerrada.', 'ok');
   });
